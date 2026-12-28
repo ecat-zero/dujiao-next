@@ -376,6 +376,6 @@ const {
 }
 :global(.dark) :deep(.theme-pill-link) { background:rgba(255,255,255,.055); }
 :global(.dark) :deep(.theme-pill-link:hover) { background:rgba(255,255,255,.11); }
-:global(.dark) :deep(.pc-panels .bg-secondary\\/60),
+:global(.dark) :deep(.pc-panels .bg-secondary\/60),
 :global(.dark) :deep(.pc-panels .bg-secondary) { background:rgba(255,255,255,.055) !important; }
 </style>
