@@ -193,6 +193,7 @@
       "inStock": "有庫存",
       "lowStock": "庫存緊張",
       "lowStockCount": "庫存緊張（剩 {count}）",
+      "exactCount": "庫存 {count}",
       "outOfStock": "售罄"
     },
     "fulfillmentType": {
