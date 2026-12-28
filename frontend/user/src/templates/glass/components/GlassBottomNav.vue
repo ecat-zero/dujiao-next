@@ -1,6 +1,6 @@
 <template>
   <!-- Glass Apple-style bottom dock: always exactly three destinations -->
-  <nav class="glass-bottom-nav" :aria-label="t('bottomNav.home')">
+  <nav class="glass-bottom-nav" :class="{ 'is-list-mode': isListMode }" :aria-label="t('bottomNav.home')">
     <RouterLink
       v-for="item in navItems"
       :key="item.path"
@@ -32,16 +32,19 @@ import { useI18n } from 'vue-i18n'
 import { Home, LayoutGrid, ShoppingCart, UserRound } from 'lucide-vue-next'
 import { useCartStore } from '../../../stores/cart'
 import { useUserAuthStore } from '../../../stores/userAuth'
+import { useAppStore } from '../../../stores/app'
 
 const route = useRoute()
 const { t } = useI18n()
 const cartStore = useCartStore()
 const userAuthStore = useUserAuthStore()
+const appStore = useAppStore()
+const isListMode = computed(() => appStore.config?.template_mode === 'list')
 
 const cartCount = computed(() => cartStore.totalItems)
 const navItems = computed(() => [
   { path: '/', icon: 'home', label: 'bottomNav.home' },
-  { path: '/products', icon: 'products', label: 'bottomNav.products' },
+  ...(!isListMode.value ? [{ path: '/products', icon: 'products', label: 'bottomNav.products' }] : []),
   { path: '/cart', icon: 'cart', label: 'bottomNav.cart' },
   { path: userAuthStore.isAuthenticated ? '/me' : '/auth/login', icon: 'me', label: 'bottomNav.me' },
 ])
