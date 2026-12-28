@@ -193,6 +193,7 @@
       "inStock": "In stock",
       "lowStock": "Low stock",
       "lowStockCount": "Low stock ({count} left)",
+      "exactCount": "Stock {count}",
       "outOfStock": "Sold out"
     },
     "fulfillmentType": {
