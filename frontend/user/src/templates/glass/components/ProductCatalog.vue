@@ -148,16 +148,6 @@
               <img v-if="group.categoryIcon" :src="getImageUrl(group.categoryIcon)" alt="" loading="lazy" class="h-9 w-9 shrink-0 rounded-[11px] object-cover" />
               <Package v-else class="h-7 w-7 shrink-0 text-muted-foreground" aria-hidden="true" />
               <h2 class="min-w-0 truncate text-[19px] font-bold tracking-tight md:text-[22px]">{{ group.categoryName }}</h2>
-              <!-- 分页下一页里未必装得下整个分类，可点进去看全部 -->
-              <button
-                v-if="group.categoryId && selectedCategory !== group.categoryId"
-                type="button"
-                class="theme-pill-link ml-auto"
-                @click="selectCategory(group.categoryId)"
-              >
-                {{ t('home.featured.viewAll') }}
-                <ChevronRight class="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
             </div>
             <div :class="gridClass">
               <ProductCard
