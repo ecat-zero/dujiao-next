@@ -547,6 +547,13 @@ onUnmounted(() => {
   box-shadow: none;
 }
 
+.glass-home__catalog :deep(.container) {
+  display: block;
+}
+.glass-home__catalog :deep(.catalog-aside) {
+  width: 100%;
+  margin: 0 0 16px;
+}
 .glass-home__catalog :deep(.catalog-aside > div:first-child) {
   display: block;
 }
