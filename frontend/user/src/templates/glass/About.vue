@@ -78,7 +78,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { Check, Mail, Headphones } from 'lucide-vue-next'
-import { useAbout } from '../composables/useAbout'
+import { useAbout } from '@/composables/useAbout'
 
 const { t } = useI18n()
 

@@ -134,7 +134,7 @@ import '../styles/glass.css'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Moon, Sun, ClipboardList } from 'lucide-vue-next'
-import GlassBottomNav from '../components/GlassBottomNav.vue'
+import GlassBottomNav from '@/components/GlassBottomNav.vue'
 import { useAppStore } from '@/stores/app'
 
 const { t } = useI18n()

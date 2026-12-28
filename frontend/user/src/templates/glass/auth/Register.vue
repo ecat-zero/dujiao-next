@@ -210,15 +210,15 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import ImageCaptcha from '../../components/captcha/ImageCaptcha.vue'
-import TurnstileCaptcha from '../../components/captcha/TurnstileCaptcha.vue'
+import ImageCaptcha from '@/components/captcha/ImageCaptcha.vue'
+import TurnstileCaptcha from '@/components/captcha/TurnstileCaptcha.vue'
 import { ChevronLeft, Mail, Lock, ShieldCheck, Eye, EyeOff, UserPlus, Ticket } from 'lucide-vue-next'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { useRegister } from '../../composables/useRegister'
+import { useRegister } from '@/composables/useRegister'
 
 const { t } = useI18n()
 

@@ -154,8 +154,8 @@ import { useI18n } from 'vue-i18n'
 import { ExternalLink } from 'lucide-vue-next'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import EmptyState from '../components/EmptyState.vue'
-import { useRechargeOrderDetail } from '../composables/useRechargeOrderDetail'
+import EmptyState from '@/components/EmptyState.vue'
+import { useRechargeOrderDetail } from '@/composables/useRechargeOrderDetail'
 
 const { t } = useI18n()
 

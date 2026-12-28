@@ -80,10 +80,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { AlertCircle, ChevronLeft, ChevronRight } from 'lucide-vue-next'
-import { getImageUrl } from '../utils/image'
-import { processHtmlForDisplay } from '../utils/content'
+import { getImageUrl } from '@/utils/image'
+import { processHtmlForDisplay } from '@/utils/content'
 import { Button } from '@/components/ui/button'
-import { useBlogDetail } from '../composables/useBlogDetail'
+import { useBlogDetail } from '@/composables/useBlogDetail'
 
 const { t } = useI18n()
 

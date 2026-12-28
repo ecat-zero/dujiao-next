@@ -137,10 +137,10 @@
 import { useI18n } from 'vue-i18n'
 import { Clock, Minus, Plus, Trash2, Zap } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
-import EmptyState from '../components/EmptyState.vue'
-import SmartImage from '../components/SmartImage.vue'
-import CheckoutSteps from '../components/checkout/CheckoutSteps.vue'
-import { useCart } from '../composables/useCart'
+import EmptyState from '@/components/EmptyState.vue'
+import SmartImage from '@/components/SmartImage.vue'
+import CheckoutSteps from '@/components/checkout/CheckoutSteps.vue'
+import { useCart } from '@/composables/useCart'
 
 const { t } = useI18n()
 

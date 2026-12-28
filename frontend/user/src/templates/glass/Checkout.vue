@@ -259,18 +259,18 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { pageAlertVariant, pageAlertToneClass } from '../utils/alerts'
-import ImageCaptcha from '../components/captcha/ImageCaptcha.vue'
-import TurnstileCaptcha from '../components/captcha/TurnstileCaptcha.vue'
-import CheckoutManualForm from '../components/checkout/CheckoutManualForm.vue'
-import EmptyState from '../components/EmptyState.vue'
-import SmartImage from '../components/SmartImage.vue'
-import CheckoutSteps from '../components/checkout/CheckoutSteps.vue'
+import { pageAlertVariant, pageAlertToneClass } from '@/utils/alerts'
+import ImageCaptcha from '@/components/captcha/ImageCaptcha.vue'
+import TurnstileCaptcha from '@/components/captcha/TurnstileCaptcha.vue'
+import CheckoutManualForm from '@/components/checkout/CheckoutManualForm.vue'
+import EmptyState from '@/components/EmptyState.vue'
+import SmartImage from '@/components/SmartImage.vue'
+import CheckoutSteps from '@/components/checkout/CheckoutSteps.vue'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { useCheckout } from '../composables/useCheckout'
+import { useCheckout } from '@/composables/useCheckout'
 
 const { t } = useI18n()
 

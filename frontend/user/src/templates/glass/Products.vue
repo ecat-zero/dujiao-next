@@ -9,7 +9,7 @@
 import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { usePageSeo } from '../composables/usePageSeo'
+import { usePageSeo } from '@/composables/usePageSeo'
 import ProductCatalog from './components/ProductCatalog.vue'
 
 const { t } = useI18n()

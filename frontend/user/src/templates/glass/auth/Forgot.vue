@@ -122,13 +122,13 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import ImageCaptcha from '../../components/captcha/ImageCaptcha.vue'
-import TurnstileCaptcha from '../../components/captcha/TurnstileCaptcha.vue'
+import ImageCaptcha from '@/components/captcha/ImageCaptcha.vue'
+import TurnstileCaptcha from '@/components/captcha/TurnstileCaptcha.vue'
 import { ChevronLeft, Mail, ShieldCheck, KeyRound, RotateCw } from 'lucide-vue-next'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { useForgot } from '../../composables/useForgot'
+import { useForgot } from '@/composables/useForgot'
 
 const { t } = useI18n()
 

@@ -492,17 +492,17 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { ChevronRight, Copy, ExternalLink } from 'lucide-vue-next'
-import { pageAlertVariant, pageAlertToneClass } from '../utils/alerts'
-import PaymentAmountBreakdown from '../components/payment/PaymentAmountBreakdown.vue'
-import PaymentChannelSelector from '../components/payment/PaymentChannelSelector.vue'
-import EmptyState from '../components/EmptyState.vue'
-import CheckoutSteps from '../components/checkout/CheckoutSteps.vue'
+import { pageAlertVariant, pageAlertToneClass } from '@/utils/alerts'
+import PaymentAmountBreakdown from '@/components/payment/PaymentAmountBreakdown.vue'
+import PaymentChannelSelector from '@/components/payment/PaymentChannelSelector.vue'
+import EmptyState from '@/components/EmptyState.vue'
+import CheckoutSteps from '@/components/checkout/CheckoutSteps.vue'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Badge } from '@/components/ui/badge'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { usePayment } from '../composables/usePayment'
+import { usePayment } from '@/composables/usePayment'
 
 const { t } = useI18n()
 

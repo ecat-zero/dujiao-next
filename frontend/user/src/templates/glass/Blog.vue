@@ -99,10 +99,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { BookOpen, ChevronRight, Search, X } from 'lucide-vue-next'
-import { getImageUrl, placeholderHue } from '../utils/image'
-import EmptyState from '../components/EmptyState.vue'
-import PaginationNav from '../components/PaginationNav.vue'
-import { usePostList } from '../composables/usePostList'
+import { getImageUrl, placeholderHue } from '@/utils/image'
+import EmptyState from '@/components/EmptyState.vue'
+import PaginationNav from '@/components/PaginationNav.vue'
+import { usePostList } from '@/composables/usePostList'
 
 const { t } = useI18n()
 

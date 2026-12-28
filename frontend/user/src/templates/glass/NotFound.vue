@@ -48,7 +48,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { ArrowLeft, Bell, BookOpen, Home, ShoppingBag } from 'lucide-vue-next'
-import { useNotFound } from '../composables/useNotFound'
+import { useNotFound } from '@/composables/useNotFound'
 
 const { t } = useI18n()
 const { brandSiteName, goBack } = useNotFound()

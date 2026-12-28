@@ -435,10 +435,10 @@ import { useI18n } from 'vue-i18n'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import EmptyState from '../components/EmptyState.vue'
-import BreadcrumbNav from '../components/BreadcrumbNav.vue'
-import SmartImage from '../components/SmartImage.vue'
-import { useOrderDetail } from '../composables/useOrderDetail'
+import EmptyState from '@/components/EmptyState.vue'
+import BreadcrumbNav from '@/components/BreadcrumbNav.vue'
+import SmartImage from '@/components/SmartImage.vue'
+import { useOrderDetail } from '@/composables/useOrderDetail'
 
 const { t } = useI18n()
 

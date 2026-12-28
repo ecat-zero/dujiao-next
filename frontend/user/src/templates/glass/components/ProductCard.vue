@@ -189,8 +189,8 @@ export const rowColsClass = 'md:grid md:grid-cols-[minmax(0,1fr)_6.5rem_8.5rem_8
 import { useI18n } from 'vue-i18n'
 import { computed, ref, watch } from 'vue'
 import { Clock, ShoppingCart, Zap } from 'lucide-vue-next'
-import { getFirstImageUrl, getImageUrl, placeholderHue } from '../utils/image'
-import { useLocalized, useProductLabels } from '../composables/useProduct'
+import { getFirstImageUrl, getImageUrl, placeholderHue } from '@/utils/image'
+import { useLocalized, useProductLabels } from '@/composables/useProduct'
 
 const props = withDefaults(defineProps<{
   product: any

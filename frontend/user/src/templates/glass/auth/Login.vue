@@ -269,18 +269,18 @@
 </template>
 
 <script setup lang="ts">
-import ImageCaptcha from '../../components/captcha/ImageCaptcha.vue'
-import TurnstileCaptcha from '../../components/captcha/TurnstileCaptcha.vue'
-import FormField from '../../components/FormField.vue'
-import GoogleIdentityButton from '../../components/auth/GoogleIdentityButton.vue'
-import InviteCodeDialog from '../../components/InviteCodeDialog.vue'
+import ImageCaptcha from '@/components/captcha/ImageCaptcha.vue'
+import TurnstileCaptcha from '@/components/captcha/TurnstileCaptcha.vue'
+import FormField from '@/components/FormField.vue'
+import GoogleIdentityButton from '@/components/auth/GoogleIdentityButton.vue'
+import InviteCodeDialog from '@/components/InviteCodeDialog.vue'
 import { useI18n } from 'vue-i18n'
 import { ChevronLeft, Mail, Lock, ShieldCheck, Eye, EyeOff, LogIn } from 'lucide-vue-next'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
-import { useLogin } from '../../composables/useLogin'
+import { useLogin } from '@/composables/useLogin'
 
 const { t } = useI18n()
 

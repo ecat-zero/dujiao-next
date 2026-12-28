@@ -263,13 +263,13 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ArrowLeft, Clock, Link2, Lock, Minus, Plus, RotateCw, ShoppingCart, Tag, UserPlus, Zap } from 'lucide-vue-next'
-import { getImageUrl } from '../utils/image'
-import { processHtmlForDisplay } from '../utils/content'
-import { useProductDetail } from '../composables/useProductDetail'
-import ProductStage from '../components/product/ProductStage.vue'
-import { resolveDetailPrice } from '../utils/detailPrice'
-import BreadcrumbNav from '../components/BreadcrumbNav.vue'
-import EmptyState from '../components/EmptyState.vue'
+import { getImageUrl } from '@/utils/image'
+import { processHtmlForDisplay } from '@/utils/content'
+import { useProductDetail } from '@/composables/useProductDetail'
+import ProductStage from '@/components/product/ProductStage.vue'
+import { resolveDetailPrice } from '@/utils/detailPrice'
+import BreadcrumbNav from '@/components/BreadcrumbNav.vue'
+import EmptyState from '@/components/EmptyState.vue'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -341,12 +341,7 @@ const price = computed(() => {
   }
 })
 
-onUnmounted(() => {
-  if (observer) {
-    observer.disconnect()
-    observer = null
-  }
-})
+
 </script>
 
 <style scoped>

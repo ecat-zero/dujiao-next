@@ -76,9 +76,9 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import EmptyState from '../components/EmptyState.vue'
-import PaginationNav from '../components/PaginationNav.vue'
-import { useGuestOrders } from '../composables/useGuestOrders'
+import EmptyState from '@/components/EmptyState.vue'
+import PaginationNav from '@/components/PaginationNav.vue'
+import { useGuestOrders } from '@/composables/useGuestOrders'
 
 const { t } = useI18n()
 
