@@ -549,6 +549,12 @@ onUnmounted(() => {
 
 .glass-home__catalog :deep(.container) {
   display: block;
+  width: min(calc(100% - 2rem), 812px);
+  max-width: 812px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
 }
 .glass-home__catalog :deep(.catalog-aside) {
   width: 100%;
