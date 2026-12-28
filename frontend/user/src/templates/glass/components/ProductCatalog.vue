@@ -109,7 +109,6 @@
             <section v-for="group in groups" :key="group.categoryId ?? 'uncategorized'" class="theme-float mb-5 rounded-[22px] bg-card p-2 last:mb-0 md:p-3">
               <div class="catalog-group-heading flex items-center gap-3 px-2 pb-2 pt-1.5 md:px-3 md:pt-2">
                 <img v-if="group.categoryIcon" :src="getImageUrl(group.categoryIcon)" alt="" loading="lazy" class="h-8 w-8 shrink-0 rounded-[10px] object-cover" />
-                <Package v-else class="h-6 w-6 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <h2 class="min-w-0 truncate text-[17px] font-bold tracking-tight md:text-[19px]">{{ group.categoryName }}</h2>
                 <span class="shrink-0 rounded-full bg-secondary px-2 text-xs font-semibold leading-[22px] tabular-nums text-muted-foreground">{{ group.products.length }}</span>
                 <button
@@ -146,7 +145,6 @@
           <section v-for="group in groups" :key="group.categoryId ?? 'uncategorized'" class="mb-9 last:mb-0">
             <div class="catalog-group-heading mb-4 flex items-center gap-3">
               <img v-if="group.categoryIcon" :src="getImageUrl(group.categoryIcon)" alt="" loading="lazy" class="h-9 w-9 shrink-0 rounded-[11px] object-cover" />
-              <Package v-else class="h-7 w-7 shrink-0 text-muted-foreground" aria-hidden="true" />
               <h2 class="min-w-0 truncate text-[19px] font-bold tracking-tight md:text-[22px]">{{ group.categoryName }}</h2>
             </div>
             <div :class="gridClass">
@@ -199,7 +197,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { ChevronDown, ChevronRight, LayoutGrid, Package, Search, X } from 'lucide-vue-next'
+import { ChevronDown, ChevronRight, LayoutGrid, Search, X } from 'lucide-vue-next'
 import { getImageUrl } from '@/utils/image'
 import { useLocalized } from '@/composables/useProduct'
 import { useProductList } from '@/composables/useProductList'
@@ -343,18 +341,6 @@ onUnmounted(cleanup)
 
 <style scoped>
 .catalog-group-heading {
-  position: relative;
   min-height: 2.75rem;
-  padding-left: .9rem;
-}
-.catalog-group-heading::before {
-  position: absolute;
-  top: .2rem;
-  bottom: .2rem;
-  left: 0;
-  width: 3px;
-  border-radius: 999px;
-  background: hsl(var(--primary));
-  content: '';
 }
 </style>
