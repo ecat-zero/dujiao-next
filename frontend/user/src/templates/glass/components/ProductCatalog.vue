@@ -10,8 +10,8 @@
               v-model="searchQuery"
               type="search"
               class="catalog-search theme-float h-10 w-full rounded-full bg-card pl-10 pr-10 text-sm lg:bg-secondary lg:shadow-none text-foreground transition-shadow placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
-              :placeholder="t('products.searchPlaceholder')"
-              :aria-label="t('products.searchPlaceholder')"
+              :placeholder="'搜索商品名称'"
+              :aria-label="'搜索商品名称'"
               @keydown.enter="onSearch"
             />
             <button
@@ -37,36 +37,48 @@
           </button>
         </div>
 
-        <nav
-          class="catalog-rail mt-3 flex gap-2 lg:flex-col"
-          :aria-label="t('products.categoryLabel')"
-        >
+        <nav class="catalog-rail catalog-primary-rail" :aria-label="t('products.categoryLabel')">
           <button type="button" :class="railClass(selectedCategory === null)" :aria-pressed="selectedCategory === null" @click="pickCategory(null)">
             <LayoutGrid v-if="hasCategoryIcons" class="h-5 w-5 shrink-0 p-0.5" aria-hidden="true" />
             {{ t('products.allCategories') }}
           </button>
-          <template v-for="group in categoryGroups" :key="group.id">
-            <button type="button" :class="railClass(activeGroup?.id === group.id)" :aria-pressed="activeGroup?.id === group.id" @click="pickCategory(group.id)">
-              <img v-if="group.icon" :src="getImageUrl(group.icon)" alt="" loading="lazy" class="h-5 w-5 shrink-0 rounded-full object-cover" />
-              <span v-else-if="hasCategoryIcons" class="h-5 w-5 shrink-0"></span>
-              <span class="truncate">{{ getLocalizedText(group.name) }}</span>
-            </button>
-            <!-- 只展开当前一级分类的子分类 -->
-            <div v-if="activeGroup?.id === group.id && group.children.length" class="col-span-2 my-1 ml-5 flex flex-col gap-0.5 border-l pl-2">
-              <button
-                v-for="child in group.children"
-                :key="child.id"
-                type="button"
-                class="h-8 truncate rounded-lg px-2.5 text-left text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-primary"
-                :class="selectedCategory === child.id ? 'bg-secondary font-semibold text-foreground' : 'text-muted-foreground hover:text-foreground'"
-                :aria-pressed="selectedCategory === child.id"
-                @click="pickCategory(child.id)"
-              >
-                {{ getLocalizedText(child.name) }}
-              </button>
-            </div>
-          </template>
+          <button
+            v-for="group in categoryGroups"
+            :key="group.id"
+            type="button"
+            :class="railClass(activeGroup?.id === group.id)"
+            :aria-pressed="activeGroup?.id === group.id"
+            @click="pickCategory(group.id)"
+          >
+            <img v-if="group.icon" :src="getImageUrl(group.icon)" alt="" loading="lazy" class="h-5 w-5 shrink-0 rounded-full object-cover" />
+            <span v-else-if="hasCategoryIcons" class="h-5 w-5 shrink-0"></span>
+            <span class="truncate">{{ getLocalizedText(group.name) }}</span>
+          </button>
         </nav>
+
+        <div v-if="activeGroup?.children.length" class="catalog-secondary-wrap">
+          <nav class="catalog-secondary-rail" :aria-label="t('products.categoryLabel') + ' - ' + getLocalizedText(activeGroup.name)">
+            <button
+              type="button"
+              class="catalog-secondary-chip"
+              :class="selectedCategory === activeGroup.id ? 'is-active' : ''"
+              :aria-pressed="selectedCategory === activeGroup.id"
+              @click="pickCategory(activeGroup.id)"
+            >全部类型</button>
+            <button
+              v-for="child in activeGroup.children"
+              :key="child.id"
+              type="button"
+              class="catalog-secondary-chip"
+              :class="selectedCategory === child.id ? 'is-active' : ''"
+              :aria-pressed="selectedCategory === child.id"
+              @click="pickCategory(child.id)"
+            >{{ getLocalizedText(child.name) }}</button>
+          </nav>
+        </div>
+        <div class="catalog-swipe-hint" aria-hidden="true">
+          <span>向右滑动查看所有分类 &gt;&gt;</span>
+        </div>
       </aside>
 
       <div class="min-w-0 flex-1 pt-4 lg:pt-0">
