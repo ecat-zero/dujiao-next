@@ -336,7 +336,7 @@ const price = computed(() => {
   return {
     final: resolved.final,
     original: resolved.original,
-    tone: resolved.kind ? TONE[resolved.kind] : '',
+    tone: resolved.kind ? TONE[resolved.kind as keyof typeof TONE] : '',
     note: resolved.kind ? (tag ? `${tag} · ${saved}` : saved) : '',
   }
 })
