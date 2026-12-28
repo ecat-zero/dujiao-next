@@ -107,8 +107,9 @@
           <!-- 列表模式：每个分类是一张价目表，表头一行、商品一行一条 -->
           <template v-if="isList">
             <section v-for="group in groups" :key="group.categoryId ?? 'uncategorized'" class="theme-float mb-5 rounded-[22px] bg-card p-2 last:mb-0 md:p-3">
-              <div class="flex items-center gap-3 px-2 pb-2 pt-1.5 md:px-3 md:pt-2">
+              <div class="catalog-group-heading flex items-center gap-3 px-2 pb-2 pt-1.5 md:px-3 md:pt-2">
                 <img v-if="group.categoryIcon" :src="getImageUrl(group.categoryIcon)" alt="" loading="lazy" class="h-8 w-8 shrink-0 rounded-[10px] object-cover" />
+                <Package v-else class="h-6 w-6 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <h2 class="min-w-0 truncate text-[17px] font-bold tracking-tight md:text-[19px]">{{ group.categoryName }}</h2>
                 <span class="shrink-0 rounded-full bg-secondary px-2 text-xs font-semibold leading-[22px] tabular-nums text-muted-foreground">{{ group.products.length }}</span>
                 <button
@@ -143,8 +144,9 @@
 
           <template v-else>
           <section v-for="group in groups" :key="group.categoryId ?? 'uncategorized'" class="mb-9 last:mb-0">
-            <div class="mb-4 flex items-center gap-3">
+            <div class="catalog-group-heading mb-4 flex items-center gap-3">
               <img v-if="group.categoryIcon" :src="getImageUrl(group.categoryIcon)" alt="" loading="lazy" class="h-9 w-9 shrink-0 rounded-[11px] object-cover" />
+              <Package v-else class="h-7 w-7 shrink-0 text-muted-foreground" aria-hidden="true" />
               <h2 class="min-w-0 truncate text-[19px] font-bold tracking-tight md:text-[22px]">{{ group.categoryName }}</h2>
               <!-- 分页下一页里未必装得下整个分类，可点进去看全部 -->
               <button
@@ -162,7 +164,6 @@
                 v-for="(product, index) in group.products"
                 :key="product.id"
                 :product="product"
-                :lead="index === 0 && group.products.length >= LEAD_MIN_GROUP_SIZE"
                 @click="goToProduct"
                 @quick-buy="openQuickBuy"
               />
@@ -208,7 +209,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { ChevronDown, ChevronRight, LayoutGrid, Search, X } from 'lucide-vue-next'
+import { ChevronDown, ChevronRight, LayoutGrid, Package, Search, X } from 'lucide-vue-next'
 import { getImageUrl } from '@/utils/image'
 import { useLocalized } from '@/composables/useProduct'
 import { useProductList } from '@/composables/useProductList'
@@ -265,7 +266,7 @@ const groups = useProductListGroups(products, categoryMap)
 
 // 大屏左侧有分类栏，网格比通栏时少一列
 const isList = computed(() => props.layout === 'list')
-const gridClass = 'grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 lg:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-6'
+const gridClass = 'grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-4'
 // 大卡占 2 列 2 行，分类里商品凑不满两行时旁边会留空，所以够多才放大首位
 const LEAD_MIN_GROUP_SIZE = 7
 
@@ -344,5 +345,24 @@ onUnmounted(cleanup)
 /* 已有自绘的清除按钮 */
 .catalog-search::-webkit-search-cancel-button {
   display: none;
+}
+</style>
+
+
+<style scoped>
+.catalog-group-heading {
+  position: relative;
+  min-height: 2.75rem;
+  padding-left: .9rem;
+}
+.catalog-group-heading::before {
+  position: absolute;
+  top: .2rem;
+  bottom: .2rem;
+  left: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: hsl(var(--primary));
+  content: '';
 }
 </style>
