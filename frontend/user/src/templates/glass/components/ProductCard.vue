@@ -2,7 +2,7 @@
   <!-- row：列表模式的表格行。列宽与 ProductCatalog 里的表头保持一致（见 rowColsClass） -->
   <article
     v-if="row"
-    class="prow group relative cursor-pointer items-center gap-x-4 rounded-2xl bg-secondary/60 p-2 md:pr-3 focus-visible:outline-2 focus-visible:outline-primary max-md:flex max-md:gap-3 md:px-3"
+    class="prow group relative cursor-pointer items-center gap-x-4 rounded-2xl border border-border/60 bg-card p-3 shadow-sm transition-shadow hover:shadow-md md:pr-4 focus-visible:outline-2 focus-visible:outline-primary max-md:flex max-md:gap-3 md:px-4"
     :class="[rowColsClass, soldOut && 'opacity-55']"
     :style="{ '--h': hue }"
     role="link"
@@ -12,12 +12,12 @@
   >
     <div class="flex min-w-0 items-center gap-3 max-md:flex-1">
       <div
-        class="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl md:h-16 md:w-16"
+        class="relative grid h-[68px] w-[68px] shrink-0 place-items-center overflow-hidden rounded-xl md:h-[76px] md:w-[76px]"
         :class="[hasImage ? 'bg-muted' : 'bg-[hsl(var(--h)_62%_94%)] dark:bg-[hsl(var(--h)_32%_17%)]', soldOut && 'grayscale']"
       >
         <template v-if="hasImage">
           <img :src="displayImageSrc" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full scale-150 object-cover opacity-60 blur-lg saturate-150" />
-          <img :src="displayImageSrc" :alt="title" loading="lazy" decoding="async" class="pcard-tile relative h-9 w-9 rounded-lg object-cover md:h-10 md:w-10" @error="handleImageError" />
+          <img :src="displayImageSrc" :alt="title" loading="lazy" decoding="async" class="pcard-tile relative h-full w-full rounded-xl object-cover" @error="handleImageError" />
         </template>
         <span v-else aria-hidden="true" class="text-xl font-extrabold text-[hsl(var(--h)_55%_38%)] dark:text-[hsl(var(--h)_55%_76%)]">{{ monogram }}</span>
       </div>
@@ -28,17 +28,12 @@
         </h3>
         <!-- 小屏没有独立的列，交付方式和库存并到标题下面 -->
         <p v-if="description" class="mt-0.5 truncate text-[13px] text-muted-foreground max-md:hidden">{{ description }}</p>
-        <p class="mt-1 flex items-center gap-1.5 truncate text-xs text-muted-foreground empty:hidden">
-          <span class="inline-flex min-w-0 items-center gap-1 overflow-hidden whitespace-nowrap md:hidden">
-            <Zap v-if="product.fulfillment_type === 'auto'" class="h-3 w-3 shrink-0 fill-current text-info" aria-hidden="true" />
-            <Clock v-else class="h-3 w-3 shrink-0 text-amber-600 dark:text-amber-300" aria-hidden="true" />
-            {{ getFulfillmentTypeLabel(product.fulfillment_type) }}
-          </span>
-          <span class="shrink-0 md:hidden" :class="stock.text">{{ getStockStatusLabel(product) }}</span>
-          <span v-for="(tag, tagIndex) in (product.tags ?? []).slice(0, maxTags)" :key="tagIndex" class="truncate rounded bg-card px-1.5 leading-5 max-md:hidden">
-            {{ tag }}
-          </span>
-        </p>
+        <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span class="rounded-md bg-slate-100 px-2 py-1 font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">AI</span>
+          <span class="rounded-full bg-sky-50 px-2 py-1 font-medium text-sky-700 dark:bg-sky-950/50 dark:text-sky-300">游客可购</span>
+          <span class="rounded-full px-2 py-1 font-medium" :class="product.fulfillment_type === 'auto' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'">{{ product.fulfillment_type === 'auto' ? '自动交付' : '人工交付' }}</span>
+          <span class="rounded-full px-2 py-1 font-medium" :class="stock.text">{{ getStockStatusLabel(product) }}</span>
+        </div>
       </div>
     </div>
 
@@ -70,14 +65,14 @@
 
     <button
       type="button"
-      class="prow-buy inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-foreground text-[13px] font-semibold text-background disabled:pointer-events-none disabled:bg-secondary disabled:text-muted-foreground max-md:w-9"
+      class="prow-buy inline-flex h-10 w-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-secondary text-foreground transition-colors hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-50"
       :aria-label="t('products.quickBuyAria')"
       :disabled="soldOut"
       @click.stop="$emit('quickBuy', product)"
       @keydown.enter.stop
     >
       <ShoppingCart v-if="!soldOut" class="h-4 w-4 md:h-3.5 md:w-3.5" />
-      <span class="max-md:hidden">{{ soldOut ? t('quickBuy.soldOut') : t('products.quickBuy') }}</span>
+      
     </button>
   </article>
 
