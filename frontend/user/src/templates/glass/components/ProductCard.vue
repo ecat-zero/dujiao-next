@@ -138,7 +138,7 @@
             {{ tag }}
           </span>
         </span>
-        <span v-if="product.stock_status === 'low_stock'" class="shrink-0 font-medium text-warning">
+        <span class="shrink-0 font-medium" :class="stock.text">
           {{ getStockStatusLabel(product) }}
         </span>
       </div>
@@ -167,13 +167,14 @@
         <button
           v-else
           type="button"
-          class="pcard-cart grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-secondary text-foreground transition-colors hover:bg-foreground hover:text-background disabled:pointer-events-none"
+          class="pcard-cart inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center gap-2 rounded-full bg-secondary text-foreground transition-colors hover:bg-foreground hover:text-background disabled:pointer-events-none"
           :aria-label="t('products.quickBuyAria')"
           :disabled="soldOut"
           @click.stop="$emit('quickBuy', product)"
           @keydown.enter.stop
         >
           <ShoppingCart class="h-4 w-4" />
+          <span class="sr-only">{{ t('products.quickBuy') }}</span>
         </button>
       </div>
     </div>
