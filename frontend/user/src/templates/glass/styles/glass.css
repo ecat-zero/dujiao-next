@@ -392,7 +392,7 @@
   bottom: max(10px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   width: min(420px, calc(100% - 28px));
   min-height: 66px;
   padding: 6px 9px;
@@ -447,7 +447,8 @@
   justify-content: center;
 }
 .glass-bottom-nav__icon { width: 21px; height: 21px; stroke-width: 1.9; }
-.glass-bottom-nav__label { font-size: 10px; line-height: 1.2; font-weight: 600; letter-spacing: .01em; }
+.glass-bottom-nav__label { font-size: 10px; line-height: 1.2; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+.glass-bottom-nav.is-list-mode { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .glass-bottom-nav__badge {
   position: absolute;
   top: -7px;
