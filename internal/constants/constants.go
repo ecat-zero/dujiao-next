@@ -540,6 +540,7 @@ const (
 	StorefrontTemplateClassic = "classic"
 	StorefrontTemplateVault   = "vault"
 	StorefrontTemplateAtelier = "atelier"
+	StorefrontTemplateGlass   = "glass"
 	StorefrontTemplateDefault = StorefrontTemplateClassic
 )
 
