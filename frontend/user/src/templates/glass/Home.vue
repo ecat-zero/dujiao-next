@@ -78,6 +78,7 @@
       class="glass-home__catalog"
       :class="showHeroSection ? 'has-hero' : 'no-hero'"
       :layout="isListMode ? 'list' : 'grid'"
+      :sync-category-to-route="false"
       @category-name="seoCategoryName = $event"
     />
   </div>
