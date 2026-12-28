@@ -756,7 +756,7 @@ onUnmounted(() => {
     border-radius: .8rem;
   }
   .glass-home__catalog :deep(.pcard h3) {
-    color: #17191d;
+    color: var(--text, hsl(var(--foreground)));
     font-weight: 750;
   }
 }
