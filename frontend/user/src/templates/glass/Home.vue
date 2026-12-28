@@ -102,7 +102,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Bell, BookOpen, ChevronRight, Newspaper } from 'lucide-vue-next'
+import { Bell, ChevronRight, Newspaper } from 'lucide-vue-next'
 import { postAPI } from '@/api'
 import { useLocalized } from '@/composables/useProduct'
 import { useBannerCarousel } from '@/composables/useBannerCarousel'
