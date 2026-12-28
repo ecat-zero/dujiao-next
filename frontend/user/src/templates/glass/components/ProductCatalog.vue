@@ -161,7 +161,7 @@
             </div>
             <div :class="gridClass">
               <ProductCard
-                v-for="(product, index) in group.products"
+                v-for="product in group.products"
                 :key="product.id"
                 :product="product"
                 @click="goToProduct"
