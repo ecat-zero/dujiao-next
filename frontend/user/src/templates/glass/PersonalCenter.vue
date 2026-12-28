@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-screen overflow-hidden bg-background text-foreground pt-24 pb-16">
+  <div class="relative min-h-screen overflow-hidden bg-background text-foreground pt-4 pb-16">
     <div class="container relative z-10 mx-auto px-4">
       <header class="theme-float relative mb-5 overflow-hidden rounded-[22px] bg-card md:rounded-[28px] lg:mb-6">
         <div class="relative flex flex-col gap-6 p-6 lg:flex-row lg:items-center lg:justify-between lg:p-8">
