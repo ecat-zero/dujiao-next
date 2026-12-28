@@ -184,7 +184,7 @@ const getGlassStockStatusLabel = (product: any) => {
     const quantityHidden = product?.stock_quantity_hidden === true || String(product?.stock_display_mode || '').trim() !== 'exact'
     if (!quantityHidden) {
       const count = Number(product?.fulfillment_type === 'manual' ? product?.manual_stock_available : product?.auto_stock_available)
-      if (Number.isFinite(count) && count > 0) return `库存 ${count}`
+      if (Number.isFinite(count) && count > 0) return t('products.stockStatus.exactCount', { count })
     }
   }
   return getStockStatusLabel(product)
