@@ -90,7 +90,7 @@
     <div
       class="relative grid shrink-0 place-items-center overflow-hidden rounded-2xl"
       :class="[
-        'aspect-square w-full',
+        'aspect-[16/10] w-full',
         hasImage ? 'bg-muted' : 'bg-[hsl(var(--h)_62%_94%)] dark:bg-[hsl(var(--h)_32%_17%)]',
         soldOut && 'grayscale',
       ]"
@@ -102,7 +102,7 @@
         <!-- 绝对定位：不让图片的原始尺寸撑高卡片 -->
         <div class="absolute inset-0 flex items-center justify-center">
           <img :src="displayImageSrc" :alt="title" loading="lazy" decoding="async"
-            class="pcard-tile h-full w-full rounded-xl object-cover"
+            class="pcard-tile h-[62%] w-auto max-w-[80%] rounded-xl object-cover"
             @error="handleImageError" />
         </div>
       </template>
