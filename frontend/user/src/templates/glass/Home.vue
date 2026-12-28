@@ -782,6 +782,17 @@ onUnmounted(() => {
   box-shadow: none;
   font-size: 14px;
 }
+
+/* 深色主题下搜索框跟随页面切换为深色 */
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.catalog-search) {
+  color: #f3f4f6;
+  background: #22252b;
+  border: 1px solid #383d47;
+}
+
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.catalog-search::placeholder) {
+  color: #969daa;
+}
 .glass-home__catalog :deep(.catalog-primary-rail) {
   display: flex !important;
   flex-wrap: wrap;
