@@ -32,7 +32,7 @@
           <span class="rounded-md bg-slate-100 px-2 py-1 font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">AI</span>
           <span class="rounded-full bg-sky-50 px-2 py-1 font-medium text-sky-700 dark:bg-sky-950/50 dark:text-sky-300">游客可购</span>
           <span class="rounded-full px-2 py-1 font-medium" :class="product.fulfillment_type === 'auto' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'">{{ product.fulfillment_type === 'auto' ? '自动交付' : '人工交付' }}</span>
-          <span class="rounded-full px-2 py-1 font-medium" :class="stock.text">{{ getStockStatusLabel(product) }}</span>
+          <span class="rounded-full px-2 py-1 font-medium" :class="stock.text">{{ getGlassStockStatusLabel(product) }}</span>
         </div>
       </div>
     </div>
@@ -49,7 +49,7 @@
 
     <span class="flex min-w-0 items-center gap-1.5 text-[13px] max-md:hidden" :class="stock.text">
       <span class="h-1.5 w-1.5 shrink-0 rounded-full" :class="stock.dot" aria-hidden="true"></span>
-      <span class="truncate">{{ getStockStatusLabel(product) }}</span>
+      <span class="truncate">{{ getGlassStockStatusLabel(product) }}</span>
     </span>
 
     <div class="flex shrink-0 flex-col items-end tabular-nums">
@@ -127,7 +127,7 @@
           <b class="text-[18px] font-bold leading-tight tracking-tight">{{ formatPrice(price.amount, '') }}</b>
           <span v-if="siteCurrency" class="text-[11px] font-semibold text-muted-foreground">{{ siteCurrency }}</span>
         </span>
-        <span class="shrink-0 text-xs" :class="stock.text">{{ getStockStatusLabel(product) }}</span>
+        <span class="shrink-0 text-xs" :class="stock.text">{{ getGlassStockStatusLabel(product) }}</span>
       </div>
       <button
         type="button"
@@ -177,6 +177,18 @@ defineEmits<{
 const { t } = useI18n()
 const { getLocalizedText, siteCurrency, formatPrice } = useLocalized()
 const { getFulfillmentTypeLabel, getStockStatusLabel, isSoldOut, hasPromotionPrice, getPromotionPriceAmount, hasPromotionRules, hasWholesalePrices, getCardExclusivePrice } = useProductLabels()
+
+// Glass 模板库存文案：可显示精确库存时使用简洁的“库存 N”格式
+const getGlassStockStatusLabel = (product: any) => {
+  if (product?.stock_status === 'low_stock') {
+    const quantityHidden = product?.stock_quantity_hidden === true || String(product?.stock_display_mode || '').trim() !== 'exact'
+    if (!quantityHidden) {
+      const count = Number(product?.fulfillment_type === 'manual' ? product?.manual_stock_available : product?.auto_stock_available)
+      if (Number.isFinite(count) && count > 0) return `库存 ${count}`
+    }
+  }
+  return getStockStatusLabel(product)
+}
 const exclusivePrice = computed(() => getCardExclusivePrice(props.product))
 
 const title = computed(() => getLocalizedText(props.product.title))
