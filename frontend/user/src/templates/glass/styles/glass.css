@@ -41,7 +41,7 @@
   align-items: center;
   justify-content: space-between;
   min-height: 72px;
-  padding: 0 clamp(20px, 5vw, 72px);
+  padding: 0 max(16px, calc((100% - 812px) / 2));
   border-bottom: 1px solid var(--line);
   background: var(--surface);
   backdrop-filter: blur(16px);
@@ -503,7 +503,7 @@
   .site-header {
     min-height: 64px;
     gap: 8px;
-    padding: 0 14px;
+    padding: 0 16px;
   }
 
   .site-header > .brand {
