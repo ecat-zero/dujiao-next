@@ -11,6 +11,8 @@ export interface UseProductListOptions {
   /** 翻页后滚动到的纵向位置，默认回到页面顶部 */
   getScrollTop?: () => number
   categoryRouteName?: string
+  /** 是否在选择分类时跳转到分类专属路由 */
+  syncCategoryToRoute?: boolean
 }
 
 export function useProductList(options: UseProductListOptions = {}) {
@@ -19,6 +21,7 @@ export function useProductList(options: UseProductListOptions = {}) {
     homeRouteName = 'home',
     getScrollTop = () => 0,
     categoryRouteName = 'category-products',
+    syncCategoryToRoute = true,
   } = options
 
   const router = useRouter()
@@ -234,14 +237,16 @@ export function useProductList(options: UseProductListOptions = {}) {
     syncExpandedCategoryState()
     debouncedLoadProducts()
 
-    if (selectedCategory.value) {
-      const matched = categories.value.find((category) => category.id === selectedCategory.value)
-      if (matched?.slug && route.params.slug !== matched.slug) {
-        // 切分类时保留关键词、丢掉页码，让 URL 简洁
-        router.replace({ name: categoryRouteName, params: { slug: matched.slug }, query: buildQuery() })
+    if (syncCategoryToRoute) {
+      if (selectedCategory.value) {
+        const matched = categories.value.find((category) => category.id === selectedCategory.value)
+        if (matched?.slug && route.params.slug !== matched.slug) {
+          // 切分类时保留关键词、丢掉页码，让 URL 简洁
+          router.replace({ name: categoryRouteName, params: { slug: matched.slug }, query: buildQuery() })
+        }
+      } else if (route.name === categoryRouteName) {
+        router.replace({ name: homeRouteName, query: buildQuery() })
       }
-    } else if (route.name === categoryRouteName) {
-      router.replace({ name: homeRouteName, query: buildQuery() })
     }
   })
 
