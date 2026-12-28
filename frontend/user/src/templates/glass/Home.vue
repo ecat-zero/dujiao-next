@@ -524,9 +524,14 @@ onUnmounted(() => {
 }
 
 @media (min-width: 768px) {
+  .glass-home__hero { height: 16rem; }
   .glass-home__catalog :deep(.grid.grid-cols-2) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+@media (min-width: 1024px) {
+  .glass-home__hero { height: 20rem; }
 }
 
 @media (max-width: 640px) {
@@ -649,6 +654,7 @@ onUnmounted(() => {
   .glass-home__catalog :deep(.catalog-rail > button),
   .glass-home__catalog :deep(.catalog-rail > div button) {
     flex: 0 0 auto;
+    width: auto;
     min-height: 2.8rem;
     padding: .55rem .9rem;
     border: 1px solid rgba(127,127,127,.22);
