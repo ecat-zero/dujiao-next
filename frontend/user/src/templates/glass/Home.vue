@@ -620,6 +620,15 @@ onUnmounted(() => {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Banner 与首页公告采用经典参考图的居中窄版内容宽度 */
+@media (min-width: 641px) {
+  .glass-home__hero-wrap > .glass-home__container,
+  .glass-home__announcement > .glass-home__container {
+    width: min(calc(100% - 2rem), 812px);
+    max-width: 812px;
+  }
+}
+
 @media (min-width: 768px) {
   .glass-home__hero { height: 16rem; }
   .glass-home__catalog :deep(.grid.grid-cols-2) {
