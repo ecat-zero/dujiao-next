@@ -1254,8 +1254,8 @@ onMounted(() => {
                 </svg>
               </div>
               <div class="text-center">
-                <div class="font-semibold" :class="form.storefront_template === 'glass' ? 'text-primary' : ''">Glass 玻璃拟态</div>
-                <div class="mt-1 text-xs text-muted-foreground">半透明层叠卡片、动态模糊与细腻高光</div>
+                <div class="font-semibold" :class="form.storefront_template === 'glass' ? 'text-primary' : ''">玻璃拟态</div>
+                <div class="mt-1 text-xs text-muted-foreground">动态模糊层叠、细腻高光描边、沉浸式半透明卡片商店</div>
               </div>
               <div v-if="form.storefront_template === 'glass'" class="absolute right-3 top-3">
                 <svg class="h-5 w-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
