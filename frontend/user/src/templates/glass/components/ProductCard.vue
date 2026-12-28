@@ -138,13 +138,11 @@
             {{ tag }}
           </span>
         </span>
-        <span class="shrink-0 font-medium" :class="stock.text">
-          {{ getStockStatusLabel(product) }}
-        </span>
+        
       </div>
 
       <div class="mt-auto flex items-end justify-between gap-2 pt-3">
-        <div class="flex min-w-0 flex-col tabular-nums">
+        <div class="flex min-w-0 items-center justify-between gap-2 tabular-nums">
           <span v-if="price.discounted" class="theme-price-original truncate text-[11px] leading-tight"
             :aria-label="t('products.originalPriceAria', { price: formatPrice(product.price_amount, siteCurrency) })">
             {{ formatPrice(product.price_amount, siteCurrency) }}
@@ -153,6 +151,7 @@
             <b class="text-[19px] font-bold leading-tight tracking-tight" :class="lead && 'md:text-[28px]'">{{ formatPrice(price.amount, '') }}</b>
             <span v-if="siteCurrency" class="text-[11px] font-semibold text-muted-foreground" :class="lead && 'md:text-[13px]'">{{ siteCurrency }}</span>
           </span>
+          <span class="shrink-0 text-xs" :class="stock.text">{{ getStockStatusLabel(product) }}</span>
         </div>
         <button
           v-if="lead"
