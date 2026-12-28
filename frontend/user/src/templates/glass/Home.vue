@@ -785,10 +785,11 @@ onUnmounted(() => {
   .glass-home__catalog :deep(.grid.grid-cols-2) { gap: .9rem .75rem; }
   .glass-home__catalog :deep(.pcard) {
     min-width: 0;
-    padding: 0;
+    padding: .55rem;
+    border: 1px solid rgba(127, 127, 127, .2);
     border-radius: 1rem;
-    background: transparent;
-    box-shadow: none;
+    background: var(--surface, hsl(var(--card)));
+    box-shadow: 0 4px 14px rgba(20, 30, 50, .045);
   }
   .glass-home__catalog :deep(.pcard > div:first-child) {
     width: 100%;
@@ -807,7 +808,10 @@ onUnmounted(() => {
     box-shadow: none;
   }
   .glass-home__catalog :deep(.pcard > div:nth-child(2)) {
-    padding: .55rem 0 0;
+    padding: .55rem .15rem .15rem;
+  }
+  .glass-home__catalog :deep(.pcard-description) {
+    display: none;
   }
   .glass-home__catalog :deep(.pcard h3) {
     min-height: 2.5em;
@@ -818,16 +822,19 @@ onUnmounted(() => {
     margin-top: .35rem;
     min-height: 1.1rem;
   }
-  .glass-home__catalog :deep(.pcard .mt-auto.flex.items-end.justify-between) {
-    align-items: center;
-    flex-wrap: wrap;
-    gap: .35rem;
-    padding-top: .5rem;
+  .glass-home__catalog :deep(.pcard .mt-auto.flex.min-w-0.items-center.justify-between) {
+    gap: .25rem;
+    padding-top: .55rem;
   }
   .glass-home__catalog :deep(.pcard .pcard-cart) {
     width: 100%;
-    height: 2.55rem;
+    height: 2.45rem;
+    margin-top: .65rem;
     border-radius: .8rem;
+  }
+  .glass-home__catalog :deep(.pcard h3) {
+    color: #17191d;
+    font-weight: 750;
   }
 }
 </style>
