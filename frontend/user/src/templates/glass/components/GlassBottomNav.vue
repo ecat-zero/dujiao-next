@@ -11,6 +11,7 @@
     >
       <span class="glass-bottom-nav__icon-wrap">
         <Home v-if="item.icon === 'home'" class="glass-bottom-nav__icon" />
+        <LayoutGrid v-else-if="item.icon === 'products'" class="glass-bottom-nav__icon" />
         <span v-else-if="item.icon === 'cart'" class="glass-bottom-nav__cart-icon">
           <ShoppingCart class="glass-bottom-nav__icon" />
           <span v-if="cartCount > 0" class="glass-bottom-nav__badge">
@@ -28,7 +29,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Home, ShoppingCart, UserRound } from 'lucide-vue-next'
+import { Home, LayoutGrid, ShoppingCart, UserRound } from 'lucide-vue-next'
 import { useCartStore } from '../../../stores/cart'
 import { useUserAuthStore } from '../../../stores/userAuth'
 
@@ -40,6 +41,7 @@ const userAuthStore = useUserAuthStore()
 const cartCount = computed(() => cartStore.totalItems)
 const navItems = computed(() => [
   { path: '/', icon: 'home', label: 'bottomNav.home' },
+  { path: '/products', icon: 'products', label: 'bottomNav.products' },
   { path: '/cart', icon: 'cart', label: 'bottomNav.cart' },
   { path: userAuthStore.isAuthenticated ? '/me' : '/auth/login', icon: 'me', label: 'bottomNav.me' },
 ])
