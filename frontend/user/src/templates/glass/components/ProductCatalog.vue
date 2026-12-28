@@ -38,8 +38,7 @@
         </div>
 
         <nav
-          class="catalog-rail mt-3 grid-cols-2 gap-0.5 lg:flex lg:flex-col"
-          :class="railOpen ? 'grid' : 'hidden'"
+          class="catalog-rail mt-3 flex gap-2 lg:flex-col"
           :aria-label="t('products.categoryLabel')"
         >
           <button type="button" :class="railClass(selectedCategory === null)" :aria-pressed="selectedCategory === null" @click="pickCategory(null)">
@@ -280,7 +279,7 @@ const selectedName = computed(() => {
 watch(selectedName, (name) => emit('categoryName', name))
 
 // 小屏的分类列表默认收起；选完就收起，选中带子分类的一级分类时留着让人继续选
-const railOpen = ref(false)
+const railOpen = ref(true)
 const pickCategory = (id: number | null) => {
   selectCategory(id)
   railOpen.value = !!categoryGroups.value.find((group: any) => group.id === id)?.children.length
