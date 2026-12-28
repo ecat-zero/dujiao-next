@@ -176,11 +176,11 @@ const {
   -webkit-backdrop-filter: blur(22px) saturate(165%);
   backdrop-filter: blur(22px) saturate(165%);
 }
-.glass-recharge-detail :deep(.bg-secondary\\/60) {
+.glass-recharge-detail :deep(.bg-secondary\/60) {
   background: rgba(127,127,127,.075);
   border: 1px solid rgba(127,127,127,.08);
 }
-.glass-recharge-detail :deep(.border.bg-muted\\/40) {
+.glass-recharge-detail :deep(.border.bg-muted\/40) {
   border-color: rgba(127,127,127,.16);
   background: rgba(127,127,127,.055);
 }
@@ -193,8 +193,8 @@ const {
   background: rgba(25,28,35,.74);
   box-shadow: 0 14px 38px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06);
 }
-:global(.dark) .glass-recharge-detail :deep(.bg-secondary\\/60),
-:global(.dark) .glass-recharge-detail :deep(.border.bg-muted\\/40) {
+:global(.dark) .glass-recharge-detail :deep(.bg-secondary\/60),
+:global(.dark) .glass-recharge-detail :deep(.border.bg-muted\/40) {
   background: rgba(255,255,255,.055);
   border-color: rgba(255,255,255,.09);
 }
