@@ -145,7 +145,7 @@
         <ShoppingCart class="h-4 w-4" />
         <span>{{ soldOut ? t('quickBuy.soldOut') : t('products.quickBuy') }}</span>
       </button>
-    </div>/div>
+    </div>
   </article>
 </template>
 
