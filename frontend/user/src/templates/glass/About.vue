@@ -96,7 +96,7 @@ const {
   -webkit-backdrop-filter: blur(26px) saturate(175%);
   backdrop-filter: blur(26px) saturate(175%);
 }
-.glass-about-page :deep(.bg-secondary\\/60),
+.glass-about-page :deep(.bg-secondary\/60),
 .glass-about-page :deep(.bg-secondary) {
   border: 1px solid rgba(127,127,127,.1);
   background: rgba(127,127,127,.065);
@@ -114,7 +114,7 @@ const {
   background: rgba(25,28,35,.7);
   box-shadow: 0 16px 42px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.06);
 }
-:global(.dark) .glass-about-page :deep(.bg-secondary\\/60),
+:global(.dark) .glass-about-page :deep(.bg-secondary\/60),
 :global(.dark) .glass-about-page :deep(.bg-secondary) {
   border-color: rgba(255,255,255,.08);
   background: rgba(255,255,255,.055);
