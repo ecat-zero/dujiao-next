@@ -88,6 +88,26 @@
       </div>
     </section>
 
+    <!-- 首页公告区域：沿用经典模板公告配置与富文本展示逻辑 -->
+    <section v-if="announcementLoading && !announcementText" class="glass-home__announcement">
+      <div class="glass-home__container">
+        <div class="glass-home__announcement-card is-loading" aria-hidden="true">
+          <div class="glass-home__announcement-skeleton-title"></div>
+          <div class="glass-home__announcement-skeleton-line"></div>
+          <div class="glass-home__announcement-skeleton-line short"></div>
+        </div>
+      </div>
+    </section>
+    <section v-else-if="announcementText" class="glass-home__announcement">
+      <div class="glass-home__container">
+        <div class="glass-home__announcement-card">
+          <div class="glass-home__announcement-title">{{ announcementTitle }}</div>
+          <div class="glass-home__announcement-divider"></div>
+          <div class="glass-home__announcement-content" v-html="sanitizedAnnouncementContent"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 商品搜索、一级/二级分类、商品卡片与列表均由经典商品目录组件管理 -->
     <ProductCatalog
       class="glass-home__catalog"
@@ -103,6 +123,8 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Bell, ChevronRight, Newspaper } from 'lucide-vue-next'
+import DOMPurify from 'dompurify'
+import { processHtmlForDisplay } from '@/utils/content'
 import { postAPI } from '@/api'
 import { useLocalized } from '@/composables/useProduct'
 import { useBannerCarousel } from '@/composables/useBannerCarousel'
@@ -122,8 +144,31 @@ const blogEnabled = computed(() => navBuiltin.value?.blog !== false)
 const noticeEnabled = computed(() => navBuiltin.value?.notice !== false)
 const latestSectionVisible = computed(() => blogEnabled.value || noticeEnabled.value)
 
+const announcementTitle = computed(() => {
+  const announcement = appStore.config?.announcement
+  if (!announcement || typeof announcement !== 'object') return '公告'
+  const title = getLocalizedText(announcement.title)
+  return String(title || '').trim() || '公告'
+})
+const announcementText = computed(() => {
+  const value = appStore.config?.announcement
+  if (typeof value === 'string') return value
+  if (value && typeof value === 'object') return getLocalizedText(value.content || value.text || value.title)
+  return ''
+})
+const sanitizedAnnouncementContent = computed(() => {
+  const html = processHtmlForDisplay(String(announcementText.value || ''))
+  return DOMPurify.sanitize(html, {
+    ALLOWED_TAGS: ['p', 'br', 'strong', 'em', 'u', 's', 'code', 'pre', 'blockquote', 'ul', 'ol', 'li', 'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span', 'div', 'img', 'hr', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'colgroup', 'col'],
+    ALLOWED_ATTR: ['href', 'target', 'rel', 'src', 'alt', 'title', 'style', 'colspan', 'rowspan', 'width'],
+    ALLOW_DATA_ATTR: false,
+    ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|tel:|#|\\/(?!\\/))/i,
+  })
+})
+
 const posts = ref<any[]>([])
 const seoCategoryName = ref('')
+const announcementLoading = ref(true)
 
 const {
   banners,
@@ -172,6 +217,7 @@ usePageSeo({
 
 onMounted(async () => {
   await appStore.loadConfig()
+  announcementLoading.value = false
   await Promise.all([loadBanners(), loadLatestPosts()])
 })
 
@@ -318,6 +364,57 @@ onUnmounted(() => {
   width: 2rem;
   background: rgba(255, 255, 255, 0.95);
 }
+
+.glass-home__announcement {
+  position: relative;
+  z-index: 1;
+  padding-top: 1.25rem;
+}
+
+.glass-home__announcement-card {
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(127, 127, 127, 0.16);
+  border-radius: 1rem;
+  color: var(--text, hsl(var(--foreground)));
+  background: var(--surface, hsl(var(--card) / 0.78));
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-home__announcement-title {
+  color: var(--muted, hsl(var(--muted-foreground)));
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.glass-home__announcement-divider {
+  height: 1px;
+  margin: .75rem 0;
+  background: rgba(127, 127, 127, .2);
+}
+
+.glass-home__announcement-content {
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+  line-height: 1.7;
+}
+
+.glass-home__announcement-content :deep(p) { margin: .35rem 0; }
+.glass-home__announcement-content :deep(a) { color: var(--primary, hsl(var(--primary))); text-decoration: underline; text-underline-offset: 3px; }
+.glass-home__announcement-content :deep(img) { max-width: 100%; height: auto; border-radius: .75rem; }
+.glass-home__announcement-content :deep(table) { display: block; max-width: 100%; overflow-x: auto; }
+
+.glass-home__announcement-card.is-loading { display: grid; gap: .7rem; }
+.glass-home__announcement-skeleton-title,
+.glass-home__announcement-skeleton-line {
+  height: .8rem;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, .16);
+}
+.glass-home__announcement-skeleton-title { width: 5rem; }
+.glass-home__announcement-skeleton-line { width: 78%; height: .65rem; }
+.glass-home__announcement-skeleton-line.short { width: 48%; }
 
 .glass-home__news {
   position: relative;
