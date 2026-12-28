@@ -174,7 +174,7 @@
           @keydown.enter.stop
         >
           <ShoppingCart class="h-4 w-4" />
-          <span class="sr-only">{{ t('products.quickBuy') }}</span>
+          <span>{{ t('products.quickBuy') }}</span>
         </button>
       </div>
     </div>
