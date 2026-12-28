@@ -824,3 +824,142 @@ onUnmounted(() => {
   }
 }
 </style>
+
+
+<style scoped>
+/* Glass 商品筛选：搜索框独占一行，一级/二级分类分层呈现 */
+.glass-home__catalog :deep(.catalog-aside > div:first-child) {
+  display: block;
+  width: 100%;
+}
+.glass-home__catalog :deep(.catalog-aside > div:first-child > div) {
+  width: 100%;
+}
+.glass-home__catalog :deep(.catalog-search) {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 14px;
+  padding-left: 44px;
+  background: #f1f2f4;
+  box-shadow: none;
+  font-size: 14px;
+}
+.glass-home__catalog :deep(.catalog-primary-rail) {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.glass-home__catalog :deep(.catalog-primary-rail > button) {
+  display: inline-flex;
+  width: auto;
+  min-width: max-content;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 17px;
+  border: 1px solid #e1e3e7;
+  border-radius: 999px;
+  color: #555b64;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.glass-home__catalog :deep(.catalog-primary-rail > button[aria-pressed='true']) {
+  border-color: #17191d;
+  color: #fff;
+  background: #17191d;
+}
+.glass-home__catalog :deep(.catalog-secondary-wrap) {
+  width: 100%;
+  margin-top: 10px;
+}
+.glass-home__catalog :deep(.catalog-secondary-rail) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 16px;
+}
+.glass-home__catalog :deep(.catalog-secondary-chip) {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  color: #646a73;
+  background: transparent;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.glass-home__catalog :deep(.catalog-secondary-chip.is-active) {
+  color: #22262c;
+  background: #eceef1;
+  font-weight: 650;
+}
+.glass-home__catalog :deep(.catalog-swipe-hint) {
+  display: none;
+}
+@media (max-width: 767px) {
+  .glass-home__catalog :deep(.catalog-primary-rail) {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 0 0 3px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .glass-home__catalog :deep(.catalog-primary-rail::-webkit-scrollbar) {
+    display: none;
+  }
+  .glass-home__catalog :deep(.catalog-primary-rail > button) {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 14px;
+  }
+  .glass-home__catalog :deep(.catalog-secondary-wrap) {
+    margin-top: 8px;
+  }
+  .glass-home__catalog :deep(.catalog-secondary-rail) {
+    flex-wrap: nowrap;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .glass-home__catalog :deep(.catalog-secondary-rail::-webkit-scrollbar) {
+    display: none;
+  }
+  .glass-home__catalog :deep(.catalog-secondary-chip) {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 0 12px;
+  }
+  .glass-home__catalog :deep(.catalog-swipe-hint) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    color: #969ba3;
+    font-size: 11px;
+    line-height: 1;
+    text-align: center;
+  }
+  .glass-home__catalog :deep(.catalog-swipe-hint::before),
+  .glass-home__catalog :deep(.catalog-swipe-hint::after) {
+    height: 1px;
+    flex: 1 1 0;
+    background: #e2e4e8;
+    content: '';
+  }
+}
+</style>
