@@ -259,13 +259,13 @@ const gridClass = 'grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 lg:grid-cols-3
 const LEAD_MIN_GROUP_SIZE = 7
 
 // 只要有一个分类带图标，左侧栏就给所有项留出图标位，文字才能对齐
-const hasCategoryIcons = computed(() => categoryGroups.value.some((group) => group.icon))
+const hasCategoryIcons = computed(() => categoryGroups.value.some((group: any) => group.icon))
 
 // 选中的是子分类时，高亮它所属的一级分类
 const activeGroup = computed(() => {
   const id = selectedCategory.value
   if (!id) return undefined
-  return categoryGroups.value.find((group) => group.id === id || group.children.some((child) => child.id === id))
+  return categoryGroups.value.find((group: any) => group.id === id || group.children.some((child: any) => child.id === id))
 })
 
 const railClass = (active: boolean) => [
@@ -283,7 +283,7 @@ watch(selectedName, (name) => emit('categoryName', name))
 const railOpen = ref(false)
 const pickCategory = (id: number | null) => {
   selectCategory(id)
-  railOpen.value = !!categoryGroups.value.find((group) => group.id === id)?.children.length
+  railOpen.value = !!categoryGroups.value.find((group: any) => group.id === id)?.children.length
 }
 // 首页点分类会跳到商品页、组件重新挂载，上面的状态带不过去；停在带子分类的一级分类上时补开
 watch(activeGroup, (group) => {
