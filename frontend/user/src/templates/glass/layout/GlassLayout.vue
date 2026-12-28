@@ -89,10 +89,28 @@
 
         <section class="footer-nav">
           <h2>{{ t('footer.quickLinks') }}</h2>
-          <a href="/">{{ t('nav.home') }}</a>
-          <a href="/products">{{ t('nav.products') }}</a>
-          <a href="/order-query">{{ t('navbar.guestOrders') }}</a>
-          <a href="/about">{{ t('nav.about') }}</a>
+          <nav class="footer-quick-links" aria-label="Footer quick links">
+            <router-link to="/privacy">{{ t('footer.privacy') }}</router-link>
+            <span aria-hidden="true">|</span>
+            <router-link to="/terms">{{ t('footer.terms') }}</router-link>
+            <template v-if="blogEnabled">
+              <span aria-hidden="true">|</span>
+              <router-link to="/blog">{{ t('nav.blog') }}</router-link>
+            </template>
+            <template v-if="noticeEnabled">
+              <span aria-hidden="true">|</span>
+              <router-link to="/notice">{{ t('nav.notice') }}</router-link>
+            </template>
+            <template v-if="aboutEnabled">
+              <span aria-hidden="true">|</span>
+              <router-link to="/about">{{ t('nav.about') }}</router-link>
+            </template>
+            <template v-for="item in customNavItems" :key="item.key">
+              <span aria-hidden="true">|</span>
+              <router-link v-if="item.type === 'route'" :to="item.path">{{ item.label }}</router-link>
+              <a v-else :href="item.path" :target="item.target" rel="noopener noreferrer">{{ item.label }}</a>
+            </template>
+          </nav>
         </section>
       </div>
       <div class="footer-bottom">
@@ -127,9 +145,11 @@ import { Moon, Sun, ClipboardList } from 'lucide-vue-next'
 import GlassBottomNav from '../components/GlassBottomNav.vue'
 import { useAppStore } from '@/stores/app'
 import { getImageUrl } from '@/utils/image'
+import { useNavConfig } from '@/composables/useNavConfig'
 
 const { t } = useI18n()
 const appStore = useAppStore()
+const { blogEnabled, noticeEnabled, aboutEnabled, customNavItems } = useNavConfig()
 const brandSiteName = computed(() => {
   const name = String(appStore.config?.brand?.site_name || '').trim()
   return name || 'Dujiao-Next'
