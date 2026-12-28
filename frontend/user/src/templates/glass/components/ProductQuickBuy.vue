@@ -681,7 +681,7 @@ const selectedCartQuantity = () => {
   const productId = Number(props.product.id || 0)
   const skuId = normalizeSkuId(selectedSku.value?.id)
   if (productId <= 0 || skuId <= 0) return 0
-  const matched = cartStore.items.find((item) => item.productId === productId && normalizeSkuId(item.skuId) === skuId)
+  const matched = cartStore.items.find((item: any) => item.productId === productId && normalizeSkuId(item.skuId) === skuId)
   return Number(matched?.quantity || 0)
 }
 
