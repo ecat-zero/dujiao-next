@@ -53,41 +53,6 @@
       </div>
     </section>
 
-    <!-- 首页公告/最新动态：只展示内容，不弹出公告模态框 -->
-    <section v-if="latestSectionVisible" class="glass-home__news">
-      <div class="glass-home__container">
-        <div class="glass-home__section-heading">
-          <div>
-            <h2>{{ t('home.latest.title') }}</h2>
-            <p>{{ t('home.latest.description') }}</p>
-          </div>
-          <div class="glass-home__news-links">
-            <RouterLink v-if="blogEnabled" to="/blog">{{ t('nav.blog') }}</RouterLink>
-            <RouterLink v-if="noticeEnabled" to="/notice">{{ t('nav.notice') }}</RouterLink>
-          </div>
-        </div>
-        <div class="glass-home__rule"></div>
-
-        <div v-if="posts.length" class="glass-home__news-list">
-          <RouterLink
-            v-for="post in posts"
-            :key="post.id"
-            :to="`/blog/${post.slug}`"
-            class="glass-home__news-item"
-          >
-            <span class="glass-home__news-type">
-              <component :is="postTypeIcon(post)" aria-hidden="true" />
-              {{ postTypeLabel(post) }}
-            </span>
-            <span class="glass-home__news-title">{{ getLocalizedText(post.title) }}</span>
-            <time>{{ formatDate(post.published_at) }}</time>
-            <ChevronRight aria-hidden="true" />
-          </RouterLink>
-        </div>
-        <p v-else class="glass-home__news-empty">{{ t('blog.empty') }}</p>
-      </div>
-    </section>
-
     <!-- 首页公告区域：沿用经典模板公告配置与富文本展示逻辑 -->
     <section v-if="announcementLoading && !announcementText" class="glass-home__announcement">
       <div class="glass-home__container">
@@ -122,10 +87,8 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Bell, ChevronRight, Newspaper } from 'lucide-vue-next'
 import DOMPurify from 'dompurify'
 import { processHtmlForDisplay } from '@/utils/content'
-import { postAPI } from '@/api'
 import { useLocalized } from '@/composables/useProduct'
 import { useBannerCarousel } from '@/composables/useBannerCarousel'
 import { usePageSeo } from '@/composables/usePageSeo'
@@ -139,10 +102,6 @@ const route = useRoute()
 
 const templateMode = computed(() => appStore.config?.template_mode || 'card')
 const isListMode = computed(() => templateMode.value === 'list')
-const navBuiltin = computed(() => (appStore.config?.nav_config as { builtin?: Record<string, boolean> } | undefined)?.builtin)
-const blogEnabled = computed(() => navBuiltin.value?.blog !== false)
-const noticeEnabled = computed(() => navBuiltin.value?.notice !== false)
-const latestSectionVisible = computed(() => blogEnabled.value || noticeEnabled.value)
 
 const announcementTitle = computed(() => {
   const announcement = appStore.config?.announcement
@@ -166,7 +125,6 @@ const sanitizedAnnouncementContent = computed(() => {
   })
 })
 
-const posts = ref<any[]>([])
 const seoCategoryName = ref('')
 const announcementLoading = ref(true)
 
@@ -188,28 +146,6 @@ const {
   stopHeroAutoPlay,
 } = useBannerCarousel()
 
-const postTypeIcon = (post: { type?: string }) => post.type === 'notice' ? Bell : Newspaper
-const postTypeLabel = (post: { type?: string }) => post.type === 'notice' ? t('nav.notice') : t('nav.blog')
-
-const formatDate = (dateString: string) => {
-  if (!dateString) return ''
-  return new Date(dateString).toLocaleDateString()
-}
-
-const loadLatestPosts = async () => {
-  if (!latestSectionVisible.value) return
-  try {
-    const params: Record<string, unknown> = { page: 1, page_size: 4 }
-    if (blogEnabled.value && !noticeEnabled.value) params.type = 'blog'
-    if (!blogEnabled.value && noticeEnabled.value) params.type = 'notice'
-    const response = await postAPI.list(params)
-    posts.value = response.data.data || []
-  } catch (error) {
-    posts.value = []
-    console.error('Failed to load homepage posts:', error)
-  }
-}
-
 usePageSeo({
   canonicalPath: () => route.path,
   title: () => seoCategoryName.value || undefined,
@@ -218,7 +154,7 @@ usePageSeo({
 onMounted(async () => {
   await appStore.loadConfig()
   announcementLoading.value = false
-  await Promise.all([loadBanners(), loadLatestPosts()])
+  await loadBanners()
 })
 
 onUnmounted(() => {
