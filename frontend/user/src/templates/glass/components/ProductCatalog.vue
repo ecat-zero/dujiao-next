@@ -215,9 +215,12 @@ const props = withDefaults(defineProps<{
   homeRouteName?: string
   /** grid：卡片网格；list：紧凑的横条，一屏能看更多商品 */
   layout?: 'grid' | 'list'
+  /** 选择分类时是否同步跳转分类路由 */
+  syncCategoryToRoute?: boolean
 }>(), {
   homeRouteName: 'home',
   layout: 'grid',
+  syncCategoryToRoute: true,
 })
 
 const emit = defineEmits<{
@@ -248,6 +251,7 @@ const {
 } = useProductList({
   pageSize: 24,
   homeRouteName: props.homeRouteName,
+  syncCategoryToRoute: props.syncCategoryToRoute,
   // 首页商品区上面还有横幅，翻页后回到商品区顶部（留出固定导航栏的高度），而不是整页顶部
   getScrollTop: () => Math.max(0, (rootRef.value?.getBoundingClientRect().top ?? 0) + window.scrollY - 96),
 })
