@@ -3,13 +3,8 @@
     <!-- 顶部导航：品牌标识、游客查单、主题切换和菜单入口 -->
     <header class="site-header">
       <a class="brand" href="/" :aria-label="t('nav.home')">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" role="img">
-            <path d="M20 3 36 12.5 31 31 20 37 9 31 4 12.5 20 3Z" />
-            <path d="m20 3 0 34M4 12.5l32 0M9 31l22 0M4 12.5 20 37l16-24.5" />
-          </svg>
-        </span>
-        <span class="brand-name">{{ t('common.siteName') }}</span>
+        <img v-if="brandLogo" class="brand-logo" :src="brandLogo" :alt="brandSiteName" />
+        <span class="brand-name">{{ brandSiteName }}</span>
       </a>
 
       <div class="header-actions">
