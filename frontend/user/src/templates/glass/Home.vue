@@ -108,7 +108,7 @@ import { useLocalized } from '@/composables/useProduct'
 import { useBannerCarousel } from '@/composables/useBannerCarousel'
 import { usePageSeo } from '@/composables/usePageSeo'
 import { useAppStore } from '@/stores/app'
-import ProductCatalog from '@/components/ProductCatalog.vue'
+import ProductCatalog from './components/ProductCatalog.vue'
 
 const { t } = useI18n()
 const { getLocalizedText } = useLocalized()
