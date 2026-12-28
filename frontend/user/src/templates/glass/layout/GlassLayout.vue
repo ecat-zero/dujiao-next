@@ -13,7 +13,7 @@
       </a>
 
       <div class="header-actions">
-        <a class="order-link" href="/order-query">{{ t('navbar.guestOrders') }}</a>
+        <a class="order-link" href="/guest/orders">{{ t('navbar.guestOrders') }}</a>
         <button
           type="button"
           class="grid h-8 w-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
@@ -86,13 +86,8 @@
       <div class="footer-inner">
         <section class="footer-brand">
           <a class="brand footer-logo" href="/">
-            <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 40 40">
-                <path d="M20 3 36 12.5 31 31 20 37 9 31 4 12.5 20 3Z" />
-                <path d="m20 3 0 34M4 12.5l32 0M9 31l22 0M4 12.5 20 37l16-24.5" />
-              </svg>
-            </span>
-            <span class="brand-name">{{ t('common.siteName') }}</span>
+            <img v-if="brandLogo" class="brand-logo" :src="brandLogo" :alt="brandSiteName" />
+            <span class="brand-name">{{ brandSiteName }}</span>
           </a>
           <p>{{ t('footer.description') }}</p>
         </section>
@@ -131,14 +126,23 @@
 
 <script setup lang="ts">
 import '../styles/glass.css'
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Moon, Sun, ClipboardList } from 'lucide-vue-next'
 import GlassBottomNav from '../components/GlassBottomNav.vue'
 import { useAppStore } from '@/stores/app'
+import { getImageUrl } from '@/utils/image'
 
 const { t } = useI18n()
 const appStore = useAppStore()
+const brandSiteName = computed(() => {
+  const name = String(appStore.config?.brand?.site_name || '').trim()
+  return name || 'Dujiao-Next'
+})
+const brandLogo = computed(() => {
+  const logo = String(appStore.config?.brand?.site_logo || '').trim()
+  return logo ? getImageUrl(logo) : ''
+})
 
 const languages = [
   { code: 'zh-CN', name: '简体中文' },
