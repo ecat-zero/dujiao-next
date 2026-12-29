@@ -93,4 +93,46 @@ usePageSeo({
   .glass-products-page .glass-home__catalog .grid.grid-cols-2 { gap:.9rem .75rem; }
   .glass-products-page .glass-home__catalog .pcard h3 { min-height:2.5em; }
 }
+
+/* 深色主题：商品页筛选区与卡片统一使用主题变量，避免浅色硬编码 */
+:global(.dark) .glass-products-page .glass-home__catalog .catalog-search {
+  color: hsl(var(--foreground));
+  background: hsl(var(--muted) / .55);
+  border: 1px solid hsl(var(--border));
+}
+:global(.dark) .glass-products-page .glass-home__catalog .catalog-search::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+:global(.dark) .glass-products-page .glass-home__catalog .catalog-primary-rail > button {
+  color: hsl(var(--foreground));
+  background: hsl(var(--muted) / .45);
+  border-color: hsl(var(--border));
+}
+:global(.dark) .glass-products-page .glass-home__catalog .catalog-primary-rail > button[aria-pressed='true'] {
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+}
+:global(.dark) .glass-products-page .glass-home__catalog .catalog-secondary-chip {
+  color: hsl(var(--muted-foreground));
+}
+:global(.dark) .glass-products-page .glass-home__catalog .catalog-secondary-chip.is-active {
+  color: hsl(var(--foreground));
+  background: hsl(var(--muted));
+}
+:global(.dark) .glass-products-page .glass-home__catalog .pcard h3 {
+  color: hsl(var(--foreground));
+}
+:global(.dark) .glass-products-page .glass-home__catalog .pcard {
+  background: hsl(var(--card));
+  border-color: hsl(var(--border) / .8);
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+}
+:global(.dark) .glass-products-page .glass-home__catalog .catalog-swipe-hint {
+  color: hsl(var(--muted-foreground));
+}
+:global(.dark) .glass-products-page .glass-home__catalog .catalog-swipe-hint::before,
+:global(.dark) .glass-products-page .glass-home__catalog .catalog-swipe-hint::after {
+  background: hsl(var(--border));
+}
 </style>
