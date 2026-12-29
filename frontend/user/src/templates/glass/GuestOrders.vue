@@ -107,13 +107,14 @@ const {
   backdrop-filter: blur(12px);
 }
 .glass-guest-submit {
-  border: 1px solid hsl(var(--border) / 0.9);
+  border: 1.5px solid #aeb8c5;
   background: hsl(var(--foreground));
   color: hsl(var(--background));
-  box-shadow: 0 5px 16px hsl(220 30% 20% / 0.12), inset 0 1px 0 hsl(0 0% 100% / 0.18);
+  box-shadow: 0 0 0 1px rgba(100, 116, 139, .12), 0 5px 16px hsl(220 30% 20% / 0.12), inset 0 1px 0 hsl(0 0% 100% / 0.18);
   transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
 }
 .glass-guest-submit:hover {
+  border-color: #7c899a;
   transform: translateY(-1px);
   box-shadow: 0 8px 22px hsl(220 30% 20% / 0.17), inset 0 1px 0 hsl(0 0% 100% / 0.2);
 }
