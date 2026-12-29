@@ -562,3 +562,46 @@ const {
   background: rgba(255,255,255,.045);
 }
 </style>
+
+/* 发起支付页深色主题：页面画布、支付信息卡片及表单统一使用暗色表面。
+   二维码本身保留白色底板，确保扫码识别率。 */
+.glass-layout[data-theme='dark'] .main-content .glass-payment {
+  background-color: #111318 !important;
+  color: #f3f4f6 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-payment .theme-float,
+.glass-layout[data-theme='dark'] .main-content .glass-payment .glass-payment-panel {
+  border-color: #343943 !important;
+  background-color: #1c1f26 !important;
+  color: #f3f4f6 !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.24) !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-payment .glass-payment-inset,
+.glass-layout[data-theme='dark'] .main-content .glass-payment .bg-secondary {
+  border-color: #414957 !important;
+  background-color: #252b35 !important;
+  color: #e5e7eb !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-payment .bg-card {
+  background-color: #1c1f26 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-payment .text-muted-foreground {
+  color: #a0a5b0 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-payment input:not([type='checkbox']),
+.glass-layout[data-theme='dark'] .main-content .glass-payment textarea,
+.glass-layout[data-theme='dark'] .main-content .glass-payment select {
+  border-color: #414957 !important;
+  background-color: #11151c !important;
+  color: #f3f4f6 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-payment input::placeholder,
+.glass-layout[data-theme='dark'] .main-content .glass-payment textarea::placeholder {
+  color: #858b98 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-payment .glass-payment-submit {
+  border-color: #e5e7eb !important;
+  background-color: #f3f4f6 !important;
+  color: #111318 !important;
+}
+
