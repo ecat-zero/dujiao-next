@@ -141,4 +141,14 @@ usePageSeo({
 .glass-layout[data-theme='dark'] .glass-products-page .glass-home__catalog .catalog-swipe-hint::after {
   background: hsl(var(--border));
 }
+
+/* 商品页卡片模式：深色主题下购买按钮始终黑底白字（含 hover/disabled）。 */
+.glass-layout[data-theme='dark'] .glass-products-page .glass-home__catalog .pcard .pcard-cart,
+.glass-layout[data-theme='dark'] .glass-products-page .glass-home__catalog .pcard .pcard-cart:hover,
+.glass-layout[data-theme='dark'] .glass-products-page .glass-home__catalog .pcard .pcard-cart:disabled {
+  border: 1px solid #343943 !important;
+  background: #090a0d !important;
+  color: #fff !important;
+}
+
 </style>
