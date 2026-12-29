@@ -531,3 +531,16 @@ const price = computed(() => {
   color: #60a5fa !important;
 }
 
+/* 深色模式下「返回商品列表」使用黑底白字。 */
+:global(.glass-layout[data-theme='dark'] .product-detail-page a.theme-pill-link) {
+  border: 1px solid #414957 !important;
+  background-color: #090a0d !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.24) !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page a.theme-pill-link:hover) {
+  border-color: #687386 !important;
+  background-color: #171a20 !important;
+  color: #fff !important;
+}
+
