@@ -694,3 +694,24 @@
   background-color: var(--page-bg);
 }
 
+/* Footer quick links: keep separators muted and preserve readable spacing. */
+.glass-layout .footer-quick-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.glass-layout .footer-quick-links > span {
+  margin: 0 8px;
+  color: var(--muted) !important;
+}
+.glass-layout .footer-quick-links a,
+.glass-layout .footer-quick-links a:visited,
+.glass-layout .footer-quick-links a:hover,
+.glass-layout .footer-quick-links a:focus,
+.glass-layout .footer-quick-links a:active {
+  color: var(--muted) !important;
+  opacity: 1;
+  text-decoration: none;
+}
+
