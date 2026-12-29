@@ -919,11 +919,6 @@ onUnmounted(() => {
   color: #fff;
   background: #2563eb;
 }
-.glass-home__catalog :deep(.catalog-secondary-chip.is-active) {
-  color: #fff;
-  background: #2563eb;
-  font-weight: 650;
-}
 .glass-home__catalog :deep(.catalog-aside > div:first-child > button[aria-expanded='true']) {
   color: #fff;
   background: #2563eb;
