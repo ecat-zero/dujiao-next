@@ -690,6 +690,13 @@ onUnmounted(() => {
   background: #090a0d !important;
   color: #fff !important;
 }
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.pcard:hover .pcard-cart:not(:disabled)),
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.pcard .pcard-cart:hover:not(:disabled)),
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.pcard .pcard-cart:focus-visible) {
+  border-color: #4b5563 !important;
+  background: #090a0d !important;
+  color: #fff !important;
+}
 
 </style>
 
