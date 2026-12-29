@@ -209,7 +209,7 @@
                   v-for="sku in activeSkus"
                   :key="sku.id"
                   type="button"
-                  class="rounded-lg border px-3 py-1.5 text-[13px] transition-all"
+                  class="glass-quick-buy-sku rounded-lg border px-3 py-1.5 text-[13px] transition-all"
                   :class="[
                     normalizeSkuId(sku.id) === selectedSkuId
                       ? 'border-primary/45 bg-primary/10 ring-1 ring-primary/30 font-semibold'
@@ -987,7 +987,6 @@ const getProductImages = () => {
     border-bottom: 0;
   }
 }
-</style>
 
 
 /* Classic-template dark treatment for the teleported quick-buy dialog and every nested surface. */
@@ -1053,3 +1052,45 @@ const getProductImages = () => {
   background: rgba(255,255,255,.14) !important;
 }
 
+
+/* Quick-buy dark theme: use the classic palette consistently across the sheet,
+   selected SKU, quantity control, prices and purchase actions. */
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel {
+  background-color: #1c1c1e !important;
+  color: #f5f5f7 !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-sku {
+  border-color: rgba(255,255,255,.18) !important;
+  background: #2c2c2e !important;
+  color: #f5f5f7 !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-sku[class*='ring-primary'] {
+  border-color: #0a84ff !important;
+  background: rgba(10,132,255,.22) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(10,132,255,.35) !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-sku:disabled {
+  color: #8e8e93 !important;
+  background: #242426 !important;
+  border-color: rgba(255,255,255,.1) !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-sku > span {
+  color: inherit !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-action--secondary {
+  background: #2c2c2e !important;
+  color: #f5f5f7 !important;
+  border-color: rgba(255,255,255,.16) !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-action--primary {
+  background: #0a84ff !important;
+  color: #ffffff !important;
+  border-color: #0a84ff !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-action--primary:disabled {
+  background: #2c2c2e !important;
+  color: #8e8e93 !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+</style>
