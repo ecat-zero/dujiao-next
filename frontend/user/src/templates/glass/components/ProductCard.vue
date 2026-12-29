@@ -204,7 +204,7 @@ const price = computed(() => {
     const amount = getPromotionPriceAmount(p)
     return { amount, discounted: true, class: 'theme-price-promotion', aria: t('products.promotionPriceAria', { price: formatPrice(amount, siteCurrency.value) }) }
   }
-  return { amount: p.price_amount, discounted: false, class: soldOut.value ? 'text-muted-foreground' : '', aria: t('products.priceAria', { price: formatPrice(p.price_amount, siteCurrency.value) }) }
+  return { amount: p.price_amount, discounted: false, class: soldOut.value ? 'text-muted-foreground' : 'text-foreground', aria: t('products.priceAria', { price: formatPrice(p.price_amount, siteCurrency.value) }) }
 })
 
 // 封面左上角只放一个最重要的优惠标记
