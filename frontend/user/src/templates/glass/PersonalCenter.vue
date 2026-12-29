@@ -391,4 +391,59 @@ const {
   color:var(--foreground);
 }
 
+
+/* Dark theme: normalize every personal-center panel and its nested controls.
+   Keep semantic primary/success/warning colors intact while removing legacy light surfaces. */
+:global(.glass-layout[data-theme='dark']) .pc-panels .rounded-2xl.border,
+:global(.glass-layout[data-theme='dark']) .pc-panels .rounded-xl.border,
+:global(.glass-layout[data-theme='dark']) .pc-panels [class*='bg-card'],
+:global(.glass-layout[data-theme='dark']) .pc-panels [class*='bg-white'] {
+  background-color: #1c1f26 !important;
+  border-color: #343943 !important;
+  color: #f3f4f6;
+  box-shadow: 0 10px 30px rgba(0,0,0,.22);
+}
+:global(.glass-layout[data-theme='dark']) .pc-panels [class*='bg-secondary'],
+:global(.glass-layout[data-theme='dark']) .pc-panels [class*='bg-muted'] {
+  background-color: #252a33 !important;
+}
+:global(.glass-layout[data-theme='dark']) .pc-panels .text-foreground,
+:global(.glass-layout[data-theme='dark']) .pc-panels .text-card-foreground,
+:global(.glass-layout[data-theme='dark']) .pc-panels h1,
+:global(.glass-layout[data-theme='dark']) .pc-panels h2,
+:global(.glass-layout[data-theme='dark']) .pc-panels h3,
+:global(.glass-layout[data-theme='dark']) .pc-panels h4 {
+  color: #f3f4f6 !important;
+}
+:global(.glass-layout[data-theme='dark']) .pc-panels .text-muted-foreground,
+:global(.glass-layout[data-theme='dark']) .pc-panels label {
+  color: #aeb5c2 !important;
+}
+:global(.glass-layout[data-theme='dark']) .pc-panels input,
+:global(.glass-layout[data-theme='dark']) .pc-panels textarea,
+:global(.glass-layout[data-theme='dark']) .pc-panels select,
+:global(.glass-layout[data-theme='dark']) .pc-panels [role='combobox'] {
+  color: #f3f4f6 !important;
+  background-color: #11151c !important;
+  border-color: #414957 !important;
+}
+:global(.glass-layout[data-theme='dark']) .pc-panels input::placeholder,
+:global(.glass-layout[data-theme='dark']) .pc-panels textarea::placeholder {
+  color: #858e9d !important;
+}
+:global(.glass-layout[data-theme='dark']) .pc-panels button[class*='outline'],
+:global(.glass-layout[data-theme='dark']) .pc-panels button[class*='ghost'] {
+  color: #e5e7eb;
+  border-color: #414957;
+}
+:global(.glass-layout[data-theme='dark']) .pc-panels button[class*='outline']:hover,
+:global(.glass-layout[data-theme='dark']) .pc-panels button[class*='ghost']:hover {
+  background-color: #303743 !important;
+  color: #fff !important;
+}
+:global(.glass-layout[data-theme='dark']) .pc-panels .border-t,
+:global(.glass-layout[data-theme='dark']) .pc-panels .border-b {
+  border-color: #343943 !important;
+}
+
 </style>
