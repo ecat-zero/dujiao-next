@@ -214,7 +214,8 @@
     "promotionBadge": "有活动",
     "searchBoxPlaceholder": "搜索商品名称或关键词...",
     "viewDetails": "查看详情",
-    "quickBuy": "购买"
+    "quickBuy": "购买",
+    "swipeHint": "向右滑动查看所有分类 >>"
   },
   "blog": {
     "subtitle": "最新文章和动态",
