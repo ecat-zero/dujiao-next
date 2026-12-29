@@ -379,6 +379,50 @@ void guestTurnstileRef
   border-color: rgba(255,255,255,.13);
   background: rgba(255,255,255,.045);
 }
+
+/* Classic-template dark palette for checkout and a white outline on the selected payment method. */
+.glass-layout[data-theme='dark'] .main-content .glass-checkout {
+  background: #000 !important;
+  color: #f5f5f7 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-checkout .glass-checkout-panel,
+.glass-layout[data-theme='dark'] .main-content .glass-checkout .theme-float {
+  background: #1c1c1e !important;
+  border-color: rgba(255,255,255,.14) !important;
+  color: #f5f5f7 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-checkout .glass-checkout-item {
+  background: #2c2c2e !important;
+  border-color: rgba(255,255,255,.14) !important;
+  color: #f5f5f7 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-checkout .bg-secondary {
+  background: #2c2c2e !important;
+  color: #f5f5f7 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-checkout .text-muted-foreground {
+  color: #8e8e93 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-checkout input:not([type='checkbox']) {
+  background: #242426 !important;
+  border-color: rgba(255,255,255,.2) !important;
+  color: #f5f5f7 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-checkout button[aria-pressed='true']:not(:disabled) {
+  border: 2px solid #f5f5f7 !important;
+  background: #1c1c1e !important;
+  color: #f5f5f7 !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 0 18px rgba(255,255,255,.08) !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-checkout button[aria-pressed='false']:not(:disabled) {
+  border: 1px solid rgba(255,255,255,.14) !important;
+  background: #2c2c2e !important;
+  color: #d2d2d7 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-checkout button[aria-pressed='false']:not(:disabled):hover {
+  border-color: rgba(255,255,255,.38) !important;
+  background: #3a3a3c !important;
+}
 </style>
 
 /* 深色模式：支付方式选中态使用蓝色强调和清晰描边。 */
