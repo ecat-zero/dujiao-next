@@ -28,6 +28,14 @@
   --accent: #f3f4f6;
 }
 
+/* Desktop product cards must use the same dark surface regardless of stock state. */
+.glass-layout[data-theme='dark'] .pcard,
+.glass-layout[data-theme='dark'] .prow {
+  border-color: #343943 !important;
+  background-color: #1c1f26 !important;
+  color: #f3f4f6;
+}
+
 .glass-layout,
 .glass-layout * {
   box-sizing: border-box;
