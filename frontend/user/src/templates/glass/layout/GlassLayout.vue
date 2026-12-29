@@ -8,7 +8,7 @@
       </a>
 
       <div class="header-actions">
-        <a class="order-link" href="/guest/orders">{{ t('navbar.guestOrders') }}</a>
+        <router-link class="order-link" to="/guest/orders">{{ t('navbar.guestOrders') }}</router-link>
         <button
           type="button"
           class="grid h-8 w-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
@@ -70,15 +70,15 @@
                 {{ item.label }}
               </a>
             </template>
-            <a
+            <router-link
               v-if="!userAuthStore.isAuthenticated"
               class="drawer-link"
-              href="/guest/orders"
+              to="/guest/orders"
               @click="drawerOpen = false"
             >
               <ClipboardList class="drawer-link-icon" />
               {{ t('navbar.guestOrders') }}
-            </a>
+            </router-link>
           </div>
           <button
             v-if="userAuthStore.isAuthenticated"
