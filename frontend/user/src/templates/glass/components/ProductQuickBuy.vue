@@ -921,9 +921,34 @@ const getProductImages = () => {
   box-shadow: 0 -18px 60px rgba(15,23,42,.2), inset 0 1px 0 rgba(255,255,255,.85);
 }
 :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel {
-  border-color: rgba(255,255,255,.14);
-  background: rgba(24,25,29,.96);
+  border-color: #343943 !important;
+  background: #181b22 !important;
+  color: #f3f4f6 !important;
   box-shadow: 0 -18px 60px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.08);
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-divider {
+  background: #343943 !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .border,
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .border-t,
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .border-x {
+  border-color: #343943 !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel input {
+  color: #f3f4f6 !important;
+  background: transparent !important;
+  border-color: #343943 !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel button.bg-secondary,
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-action--secondary {
+  color: #f3f4f6 !important;
+  background: #292e37 !important;
+  border-color: #414957 !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel button.bg-primary,
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel button[class*='bg-primary'] {
+  color: #111318 !important;
+  background: #f3f4f6 !important;
 }
 .glass-quick-buy-handle { background: rgba(120,125,135,.34); }
 .glass-quick-buy-divider { background: rgba(120,125,135,.24); }
