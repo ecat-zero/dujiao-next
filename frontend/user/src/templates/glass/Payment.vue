@@ -1,5 +1,5 @@
 <template>
-  <div class="glass-payment min-h-screen bg-background text-foreground pt-24 pb-28">
+  <div class="glass-payment min-h-screen bg-background text-foreground pt-6 pb-28 md:pt-8">
     <div class="container mx-auto px-4">
       <div class="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>
