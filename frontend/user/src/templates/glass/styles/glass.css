@@ -552,3 +552,26 @@
     flex: 0 0 40px;
   }
 }
+
+/* Dark theme: primary category buttons on home and products pages. */
+.glass-layout[data-theme='dark'] .catalog-primary-rail > button {
+  border: 1px solid #343943 !important;
+  color: #fff !important;
+  background: #090a0d !important;
+}
+
+.glass-layout[data-theme='dark'] .catalog-primary-rail > button[aria-pressed='true'] {
+  border-color: #2563eb !important;
+  color: #fff !important;
+  background: #2563eb !important;
+}
+
+.glass-layout[data-theme='dark'] .catalog-primary-rail > button:hover {
+  color: #fff !important;
+  background: #171b24 !important;
+}
+
+.glass-layout[data-theme='dark'] .catalog-primary-rail > button[aria-pressed='true']:hover {
+  background: #1d4ed8 !important;
+}
+
