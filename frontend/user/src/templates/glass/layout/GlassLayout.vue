@@ -237,16 +237,3 @@ onUnmounted(() => {
 })
 </script>
 
-
-
-.drawer-logout {
-  width: 100%;
-  border: 0;
-  background: transparent;
-  color: hsl(var(--destructive));
-  text-align: left;
-  cursor: pointer;
-}
-.drawer-logout:hover {
-  background: hsl(var(--destructive) / 0.1);
-}
