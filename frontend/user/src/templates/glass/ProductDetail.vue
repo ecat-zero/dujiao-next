@@ -352,7 +352,6 @@ const price = computed(() => {
   }
 }
 
-<style scoped>
 .glass-product-panel {
   border: 1px solid rgba(127,127,127,.14);
   background: rgba(255,255,255,.78);
@@ -360,9 +359,26 @@ const price = computed(() => {
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   box-shadow: 0 12px 36px rgba(15,23,42,.055), inset 0 1px 0 rgba(255,255,255,.72);
 }
-.dark .glass-product-panel {
+.glass-layout[data-theme='dark'] .product-detail-page {
+  color: var(--text);
+  background: var(--page-bg);
+}
+.glass-layout[data-theme='dark'] .glass-product-panel {
   border-color: rgba(255,255,255,.1);
   background: rgba(28,29,34,.78);
+  color: var(--text);
   box-shadow: 0 12px 36px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.glass-layout[data-theme='dark'] .product-detail-page .bg-secondary {
+  background-color: rgba(255,255,255,.09);
+}
+.glass-layout[data-theme='dark'] .product-detail-page .bg-muted {
+  background-color: rgba(255,255,255,.1);
+}
+.glass-layout[data-theme='dark'] .product-detail-page .theme-price-original {
+  color: var(--muted);
+}
+.glass-layout[data-theme='dark'] .product-detail-page .prose {
+  color: var(--text);
 }
 </style>
