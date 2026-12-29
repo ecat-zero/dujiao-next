@@ -120,7 +120,7 @@ export const rowColsClass = 'md:grid md:grid-cols-[minmax(0,1fr)_6.5rem_8.5rem_8
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { computed, ref, watch } from 'vue'
-import { Clock, ShoppingCart, Zap } from 'lucide-vue-next'
+import { ShoppingCart } from 'lucide-vue-next'
 import { getFirstImageUrl, getImageUrl, placeholderHue } from '@/utils/image'
 import { useLocalized, useProductLabels } from '@/composables/useProduct'
 
@@ -144,7 +144,7 @@ defineEmits<{
 
 const { t } = useI18n()
 const { getLocalizedText, siteCurrency, formatPrice } = useLocalized()
-const { getFulfillmentTypeLabel, getStockStatusLabel, isSoldOut, hasPromotionPrice, getPromotionPriceAmount, hasPromotionRules, hasWholesalePrices, getCardExclusivePrice } = useProductLabels()
+const { getStockStatusLabel, isSoldOut, hasPromotionPrice, getPromotionPriceAmount, hasPromotionRules, hasWholesalePrices, getCardExclusivePrice } = useProductLabels()
 
 // Glass 模板库存文案：可显示精确库存时使用简洁的“库存 N”格式
 const getGlassStockStatusLabel = (product: any) => {
