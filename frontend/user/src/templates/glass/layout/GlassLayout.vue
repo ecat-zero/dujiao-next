@@ -185,6 +185,7 @@ import { useAppStore } from '@/stores/app'
 import { useUserAuthStore } from '@/stores/userAuth'
 import { getImageUrl } from '@/utils/image'
 import { useNavConfig } from '@/composables/useNavConfig'
+import { useTheme } from '@/utils/theme'
 
 const { t } = useI18n()
 const appStore = useAppStore()
@@ -210,14 +211,11 @@ const changeLanguage = (langCode: string) => {
   drawerOpen.value = false
 }
 
-const theme = ref<'light' | 'dark'>('light')
+const { theme, toggleTheme } = useTheme()
 const drawerOpen = ref(false)
 const showBackToTop = ref(false)
 const currentYear = new Date().getFullYear()
 
-const toggleTheme = () => {
-  theme.value = theme.value === 'light' ? 'dark' : 'light'
-}
 
 const handleScroll = () => {
   showBackToTop.value = window.scrollY > 320
