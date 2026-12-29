@@ -910,4 +910,22 @@ onUnmounted(() => {
     content: '';
   }
 }
+
+
+/* 分类选中态统一使用蓝色，桌面和移动端保持一致。 */
+.glass-home__catalog :deep(.catalog-primary-rail > button[aria-pressed='true']),
+.glass-home__catalog :deep(.catalog-rail > button[aria-pressed='true']) {
+  border-color: #2563eb;
+  color: #fff;
+  background: #2563eb;
+}
+.glass-home__catalog :deep(.catalog-secondary-chip.is-active) {
+  color: #fff;
+  background: #2563eb;
+  font-weight: 650;
+}
+.glass-home__catalog :deep(.catalog-aside > div:first-child > button[aria-expanded='true']) {
+  color: #fff;
+  background: #2563eb;
+}
 </style>
