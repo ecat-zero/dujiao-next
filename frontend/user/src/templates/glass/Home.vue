@@ -942,4 +942,34 @@ onUnmounted(() => {
   background: #090a0d !important;
   color: #fff !important;
 }
+
+/* 卡片模式首页的搜索框与购买按钮尺寸、外观和商品页完全一致。 */
+.glass-home__catalog :deep(.catalog-search) {
+  width: 100%;
+  height: 44px;
+  padding-left: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: #f1f2f4;
+  box-shadow: none;
+  font-size: 14px;
+}
+.glass-home__catalog :deep(.pcard .pcard-cart) {
+  width: 100%;
+  height: 2.45rem;
+  margin-top: .65rem;
+  border-radius: .8rem;
+}
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.catalog-search) {
+  color: #fff;
+  background: #090a0d;
+  border: 1px solid #383d47;
+}
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.pcard .pcard-cart),
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.pcard .pcard-cart:hover),
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.pcard .pcard-cart:disabled) {
+  border: 1px solid #343943 !important;
+  background: #090a0d !important;
+  color: #fff !important;
+}
 </style>
