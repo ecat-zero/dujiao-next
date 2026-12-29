@@ -681,6 +681,16 @@ onUnmounted(() => {
     animation: none;
   }
 }
+
+/* 首页卡片模式：深色主题下购买按钮始终黑底白字（含 hover/disabled）。 */
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.pcard .pcard-cart),
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.pcard .pcard-cart:hover),
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.pcard .pcard-cart:disabled) {
+  border: 1px solid #343943 !important;
+  background: #090a0d !important;
+  color: #fff !important;
+}
+
 </style>
 
 <style scoped>
