@@ -1,5 +1,5 @@
 <template>
-  <div class="relative flex min-h-screen items-center justify-center bg-background text-foreground px-4 pb-16 pt-[96px] sm:px-6">
+  <div class="glass-auth-page relative flex min-h-screen items-center justify-center bg-background text-foreground px-4 pb-16 pt-[96px] sm:px-6">
     <div class="relative z-10 w-full max-w-lg">
       <div class="mb-4">
         <router-link to="/" class="theme-pill-link pl-2.5 pr-3.5">
@@ -239,15 +239,16 @@ void turnstileRef
 </script>
 
 <style scoped>
-:global(.dark) .theme-float {
+:global(.glass-layout[data-theme='dark']) .theme-float {
   border-color: rgba(255,255,255,.1);
   background: rgba(28,29,34,.88);
   color: var(--foreground);
   box-shadow: 0 10px 30px rgba(0,0,0,.2);
 }
 
-:global(.dark) .theme-pill-link {
+:global(.glass-layout[data-theme='dark']) .theme-pill-link {
   border-color: rgba(255,255,255,.12);
   color: var(--foreground);
 }
+.glass-layout[data-theme='dark'] .glass-auth-page { background: var(--page-bg); color: var(--text); }
 </style>
