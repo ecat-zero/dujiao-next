@@ -21,7 +21,7 @@
     <div class="min-w-0 flex-1">
       <h3 class="truncate text-sm font-semibold leading-snug text-slate-800 md:text-[15px]">{{ title }}</h3>
       <div class="mt-1.5 flex min-w-0 flex-wrap items-center gap-1.5">
-        <span class="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-medium leading-4 text-sky-700">自动交付</span>
+        <span class="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-medium leading-4 text-sky-700">{{ product.fulfillment_type === 'auto' ? '自动交付' : '人工交付' }}</span>
         <span class="inline-flex items-center rounded-full border border-sky-200 bg-white px-2 py-0.5 text-[10px] font-medium leading-4 text-sky-700">{{ soldOut ? t('products.stockStatus.outOfStock') : '有库存' }}</span>
       </div>
     </div>
@@ -240,6 +240,12 @@ const handleImageError = () => {
 :global(.glass-layout[data-theme='dark']) .prow {
   border-color: #343943;
   background-color: #1c1f26;
+  color: #f3f4f6;
+}
+
+/* 列表卡片深色模式保留层次，同时确保商品标题与价格清晰可读。 */
+:global(.glass-layout[data-theme='dark']) .prow h3,
+:global(.glass-layout[data-theme='dark']) .prow .prow-price {
   color: #f3f4f6;
 }
 
