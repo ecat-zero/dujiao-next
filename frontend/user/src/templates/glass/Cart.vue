@@ -123,7 +123,7 @@
             <Button as-child class="glass-cart-checkout h-12 w-full rounded-full bg-foreground font-semibold text-background hover:bg-foreground/85">
               <router-link to="/checkout">{{ t('cart.checkout') }}</router-link>
             </Button>
-            <Button as-child variant="secondary" class="h-12 w-full rounded-full font-semibold">
+            <Button as-child variant="secondary" class="glass-cart-continue h-12 w-full rounded-full font-semibold">
               <router-link to="/products">{{ t('cart.emptyAction') }}</router-link>
             </Button>
           </div>
@@ -198,6 +198,16 @@ const {
   border: 1px solid rgba(255,255,255,.15);
   box-shadow: 0 8px 22px rgba(15,23,42,.14), inset 0 1px 0 rgba(255,255,255,.12);
   transition: transform .18s ease, box-shadow .18s ease;
+}
+.glass-layout[data-theme='dark'] .glass-cart-continue {
+  border: 1px solid #687386 !important;
+  background: #e5e7eb !important;
+  color: #111318 !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+.glass-layout[data-theme='dark'] .glass-cart-continue:hover {
+  background: #fff !important;
+  color: #090a0d !important;
 }
 @media (hover:hover) {
   .glass-cart-checkout:hover {
