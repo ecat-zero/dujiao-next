@@ -381,4 +381,29 @@ const price = computed(() => {
 .glass-layout[data-theme='dark'] .product-detail-page .prose {
   color: var(--text);
 }
+
+/* 深色主题下，详情页中由 Tailwind 显式指定颜色的文字也统一提亮，
+   避免 text-foreground / text-card-foreground 仍沿用浅色主题变量而变暗。 */
+:global(.glass-layout[data-theme='dark'] .product-detail-page .text-foreground),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .text-card-foreground),
+:global(.glass-layout[data-theme='dark'] .product-detail-page h1),
+:global(.glass-layout[data-theme='dark'] .product-detail-page h2),
+:global(.glass-layout[data-theme='dark'] .product-detail-page h3),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .prose strong),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .prose h1),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .prose h2),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .prose h3),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .prose li),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .prose p) {
+  color: #f3f4f6;
+}
+
+:global(.glass-layout[data-theme='dark'] .product-detail-page .text-muted-foreground) {
+  color: #a0a5b0;
+}
+
+:global(.glass-layout[data-theme='dark'] .product-detail-page input) {
+  color: #f3f4f6;
+  caret-color: #f3f4f6;
+}
 </style>
