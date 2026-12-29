@@ -346,6 +346,7 @@ const {
 
 <style scoped>
 /* Glass 主题个人中心：保留经典业务结构，统一使用液态玻璃面板 */
+.glass-layout[data-theme='dark'] > div.relative.min-h-screen { background: var(--page-bg); color: var(--text); }
 :deep(.theme-float) {
   background: rgba(255,255,255,.72) !important;
   border: 1px solid rgba(255,255,255,.68);
@@ -370,7 +371,7 @@ const {
 @media (prefers-reduced-motion: reduce) {
   :deep(*) { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
-:global(.dark) :deep(.theme-float) {
+:global(.glass-layout[data-theme='dark']) :deep(.theme-float) {
   background:rgba(25,28,35,.72) !important; border-color:rgba(255,255,255,.11);
   box-shadow:0 14px 38px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06);
 }
