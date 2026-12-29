@@ -772,6 +772,7 @@ onUnmounted(() => {
 .glass-home__catalog :deep(.catalog-aside > div:first-child > div) {
   width: 100%;
 }
+/* 首页搜索框与商品页保持一致。 */
 .glass-home__catalog :deep(.catalog-search) {
   width: 100%;
   height: 44px;
@@ -783,7 +784,7 @@ onUnmounted(() => {
   font-size: 14px;
 }
 
-/* 深色主题下搜索框跟随页面切换为深色 */
+/* 深色模式与商品页统一：黑底、白字、灰色描边。 */
 :global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.catalog-search) {
   color: #fff;
   background: #090a0d;
@@ -791,7 +792,7 @@ onUnmounted(() => {
 }
 
 :global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.catalog-search::placeholder) {
-  color: #969daa;
+  color: hsl(var(--muted-foreground));
 }
 .glass-home__catalog :deep(.catalog-primary-rail) {
   display: flex !important;
