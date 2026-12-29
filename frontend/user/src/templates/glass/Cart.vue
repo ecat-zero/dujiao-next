@@ -9,12 +9,13 @@
           </h1>
           <p class="mt-1 text-sm text-muted-foreground">{{ t('cart.subtitle') }}</p>
         </div>
-        <CheckoutSteps plain current-step="cart" class="w-full sm:w-[26rem]" />
+        <CheckoutSteps plain current-step="cart" class="glass-cart-steps w-full sm:w-[26rem]" />
       </div>
 
       <!-- Empty State -->
       <EmptyState
         v-if="cartItems.length === 0"
+        class="glass-cart-empty"
         icon="cart"
         :title="t('cart.empty')"
         :action-label="t('cart.emptyAction')"
@@ -211,4 +212,33 @@ const {
   .glass-cart { padding-top: 1rem; }
   .glass-cart-panel { padding: 1.15rem; }
 }
+
+/* Cart dark theme: improve checkout step indicator and empty-state action contrast. */
+.glass-layout[data-theme='dark'] .glass-cart :deep(.glass-cart-steps li > div[aria-hidden='true']) {
+  background-color: #596273 !important;
+}
+.glass-layout[data-theme='dark'] .glass-cart :deep(.glass-cart-steps li span.w-7.h-7) {
+  border-color: #596273 !important;
+  background-color: #252a34 !important;
+  color: #f3f4f6 !important;
+}
+.glass-layout[data-theme='dark'] .glass-cart :deep(.glass-cart-steps li[aria-current='step'] span.w-7.h-7) {
+  border-color: #f3f4f6 !important;
+  background-color: #f3f4f6 !important;
+  color: #111318 !important;
+}
+.glass-layout[data-theme='dark'] .glass-cart :deep(.glass-cart-empty) {
+  border-color: #414957 !important;
+  background-color: #1c1f26;
+}
+.glass-layout[data-theme='dark'] .glass-cart :deep(.glass-cart-empty button) {
+  border: 1px solid #d1d5db !important;
+  background-color: #f3f4f6 !important;
+  color: #111318 !important;
+}
+.glass-layout[data-theme='dark'] .glass-cart :deep(.glass-cart-empty button:hover) {
+  background-color: #fff !important;
+  color: #090a0d !important;
+}
+
 </style>
