@@ -77,7 +77,7 @@
           </nav>
         </div>
         <div class="catalog-swipe-hint" aria-hidden="true">
-          <span>向右滑动查看所有分类 &gt;&gt;</span>
+          <span>{{ t('products.swipeHint') }}</span>
         </div>
       </aside>
 
