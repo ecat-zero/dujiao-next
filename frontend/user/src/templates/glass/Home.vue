@@ -923,4 +923,12 @@ onUnmounted(() => {
   color: #fff;
   background: #2563eb;
 }
+
+
+/* 手机首页卡片购买按钮深色模式：覆盖移动端卡片布局样式。 */
+:global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.pcard .pcard-cart) {
+  border: 1px solid #343943 !important;
+  background: #090a0d !important;
+  color: #fff !important;
+}
 </style>
