@@ -544,3 +544,56 @@ const price = computed(() => {
   color: #fff !important;
 }
 
+/* Classic dark styling for SKU stock badges and quantity stepper. */
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed] > span.rounded-full) {
+  display: inline-flex;
+  align-items: center;
+  border-width: 1px !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed]:not(:disabled) > span.rounded-full) {
+  border-color: rgba(48, 209, 88, .34) !important;
+  background: rgba(48, 209, 88, .13) !important;
+  color: #30d158 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed]:disabled > span.rounded-full) {
+  border-color: rgba(255, 69, 58, .34) !important;
+  background: rgba(255, 69, 58, .13) !important;
+  color: #ff6961 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel div.flex.items-center.rounded-full.bg-secondary) {
+  gap: 4px;
+  padding: 4px !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  border-radius: 12px !important;
+  background: #2c2c2e !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel div.flex.items-center.rounded-full.bg-secondary > button) {
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  background: #3a3a3c !important;
+  color: #f5f5f7 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel div.flex.items-center.rounded-full.bg-secondary > button:hover:not(:disabled)) {
+  border-color: rgba(10,132,255,.5) !important;
+  background: #48484a !important;
+  color: #fff !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel div.flex.items-center.rounded-full.bg-secondary > button:disabled) {
+  background: #242426 !important;
+  color: #636366 !important;
+  opacity: .65 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel div.flex.items-center.rounded-full.bg-secondary > input) {
+  width: 44px;
+  height: 36px;
+  border: 0 !important;
+  border-radius: 8px;
+  background: transparent !important;
+  color: #f5f5f7 !important;
+  font-weight: 700;
+}
+
