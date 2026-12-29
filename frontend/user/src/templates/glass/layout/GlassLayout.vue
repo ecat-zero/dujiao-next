@@ -51,6 +51,15 @@
             <ClipboardList class="drawer-link-icon" />
             {{ t('navbar.guestOrders') }}
           </a>
+          <button
+            v-if="userAuthStore.isAuthenticated"
+            class="drawer-link drawer-logout"
+            type="button"
+            @click="userAuthStore.logout(); drawerOpen = false"
+          >
+            <LogOut class="drawer-link-icon" />
+            {{ t('navbar.logout') }}
+          </button>
 
           <!-- 语言选择区域 -->
           <div class="drawer-language">
@@ -141,14 +150,16 @@
 import '../styles/glass.css'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Moon, Sun, ClipboardList } from 'lucide-vue-next'
+import { Moon, Sun, ClipboardList, LogOut } from 'lucide-vue-next'
 import GlassBottomNav from '../components/GlassBottomNav.vue'
 import { useAppStore } from '@/stores/app'
+import { useUserAuthStore } from '@/stores/userAuth'
 import { getImageUrl } from '@/utils/image'
 import { useNavConfig } from '@/composables/useNavConfig'
 
 const { t } = useI18n()
 const appStore = useAppStore()
+const userAuthStore = useUserAuthStore()
 const { blogEnabled, noticeEnabled, aboutEnabled, customNavItems } = useNavConfig()
 const brandSiteName = computed(() => {
   const name = String(appStore.config?.brand?.site_name || '').trim()
@@ -198,3 +209,15 @@ onUnmounted(() => {
 </script>
 
 
+
+.drawer-logout {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: hsl(var(--destructive));
+  text-align: left;
+  cursor: pointer;
+}
+.drawer-logout:hover {
+  background: hsl(var(--destructive) / 0.1);
+}
