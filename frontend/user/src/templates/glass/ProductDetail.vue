@@ -406,4 +406,29 @@ const price = computed(() => {
   color: #f3f4f6;
   caret-color: #f3f4f6;
 }
+/* 商品详情加载态使用独立的暗色骨架屏，避免白色卡片与亮色占位块突兀。 */
+:global(.glass-layout[data-theme='dark'] .product-detail-page .theme-float:has(.theme-skeleton)) {
+  border: 1px solid #343943;
+  background-color: #1c1f26 !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .045);
+}
+
+:global(.glass-layout[data-theme='dark'] .product-detail-page .theme-skeleton) {
+  border: 1px solid #343943;
+  background-color: #292e38 !important;
+  background-image: linear-gradient(100deg, #292e38 8%, #353c49 28%, #292e38 48%) !important;
+  background-size: 220% 100% !important;
+  animation: product-detail-dark-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes product-detail-dark-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -120% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.glass-layout[data-theme='dark'] .product-detail-page .theme-skeleton) {
+    animation: none;
+  }
+}
 </style>
