@@ -314,4 +314,4 @@ void telegramWidgetRef
   letter-spacing: 0;
   text-transform: none;
 }
-</style>
+:global(.dark) .theme-float {\n  border-color: rgba(255,255,255,.1);\n  background: rgba(28,29,34,.88);\n  color: var(--foreground);\n  box-shadow: 0 10px 30px rgba(0,0,0,.2);\n}\n\n:global(.dark) .theme-pill-link {\n  border-color: rgba(255,255,255,.12);\n  color: var(--foreground);\n}\n</style>
