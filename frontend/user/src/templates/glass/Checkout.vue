@@ -380,3 +380,21 @@ void guestTurnstileRef
   background: rgba(255,255,255,.045);
 }
 </style>
+
+/* 深色模式：支付方式选中态使用蓝色强调和清晰描边。 */
+.glass-layout[data-theme='dark'] .glass-checkout button[aria-pressed='true']:not(:disabled) {
+  border-color: #60a5fa !important;
+  background: linear-gradient(145deg, #1e3a5f, #1e40af) !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 1px rgba(96,165,250,.28), 0 5px 16px rgba(37,99,235,.2) !important;
+}
+.glass-layout[data-theme='dark'] .glass-checkout button[aria-pressed='false']:not(:disabled) {
+  border-color: #414957 !important;
+  background-color: #252b35 !important;
+  color: #e5e7eb !important;
+}
+.glass-layout[data-theme='dark'] .glass-checkout button[aria-pressed='false']:not(:disabled):hover {
+  border-color: #93c5fd !important;
+  background-color: #303a49 !important;
+}
+
