@@ -275,6 +275,17 @@ const handleImageError = () => {
   color: #f3f4f6;
 }
 
+/* 深色模式下，卡片模式购买按钮使用黑底白字。 */
+:global(.glass-layout[data-theme='dark']) .pcard-cart {
+  border: 1px solid #343943;
+  background-color: #090a0d;
+  color: #fff;
+}
+:global(.glass-layout[data-theme='dark']) .pcard-cart:hover:not(:disabled) {
+  background-color: #000;
+  color: #fff;
+}
+
 .pcard-tile {
   box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.4);
   transition: transform 350ms var(--ui-ease-out);
