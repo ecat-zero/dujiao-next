@@ -785,8 +785,8 @@ onUnmounted(() => {
 
 /* 深色主题下搜索框跟随页面切换为深色 */
 :global(.glass-layout[data-theme='dark']) .glass-home__catalog :deep(.catalog-search) {
-  color: #f3f4f6;
-  background: #22252b;
+  color: #fff;
+  background: #090a0d;
   border: 1px solid #383d47;
 }
 
