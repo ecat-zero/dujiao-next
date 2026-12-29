@@ -303,6 +303,23 @@ void guestTurnstileRef
 </script>
 
 <style>
+/* 深色模式下结算页根画布也必须使用暗色，不能只把内部卡片变暗。 */
+.glass-layout[data-theme='dark'] .main-content .glass-checkout {
+  background-color: #111318 !important;
+  color: #f3f4f6 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-checkout .text-muted-foreground {
+  color: #a0a5b0 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-checkout input::placeholder {
+  color: #858b98 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .glass-checkout .glass-checkout-panel,
+.glass-layout[data-theme='dark'] .main-content .glass-checkout .theme-float {
+  background-color: #1c1f26 !important;
+  color: #f3f4f6 !important;
+}
+
 /* Glass checkout styling; checkout behavior stays in the classic useCheckout composable. */
 .glass-checkout-panel {
   border: 1px solid rgba(127,127,127,.14);
