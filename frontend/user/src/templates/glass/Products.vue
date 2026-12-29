@@ -64,7 +64,8 @@ usePageSeo({
   padding:0 17px; border:1px solid #e1e3e7; border-radius:999px; color:#555b64; background:#fff;
   font-size:14px; font-weight:550; white-space:nowrap;
 }
-.glass-products-page .glass-home__catalog .catalog-primary-rail > button[aria-pressed='true'] { border-color:#17191d; color:#fff; background:#17191d; }
+/* 商品页一级分类选中态与首页统一：蓝底白字；二级分类样式保持不变。 */
+.glass-products-page .glass-home__catalog .catalog-primary-rail > button[aria-pressed='true'] { border-color:#2563eb; color:#fff; background:#2563eb; }
 .glass-products-page .glass-home__catalog .catalog-secondary-wrap { width:100%; margin-top:10px; }
 .glass-products-page .glass-home__catalog .catalog-secondary-rail { display:flex; flex-wrap:wrap; align-items:center; gap:7px 16px; }
 .glass-products-page .glass-home__catalog .catalog-secondary-chip { min-height:34px; padding:0 12px; border:0; border-radius:9px; color:#646a73; background:transparent; font-size:14px; white-space:nowrap; }
