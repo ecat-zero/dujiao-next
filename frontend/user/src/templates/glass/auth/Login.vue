@@ -1,5 +1,5 @@
 <template>
-  <div class="glass-auth-page relative flex min-h-screen items-center justify-center bg-background text-foreground px-4 pb-16 pt-[96px] sm:px-6">
+  <div class="glass-auth-page relative flex items-center justify-center bg-background text-foreground">
     <div class="relative z-10 w-full max-w-lg">
       <div class="mb-4">
         <router-link to="/" class="theme-pill-link pl-2.5 pr-3.5">
@@ -324,6 +324,17 @@ void telegramWidgetRef
 :global(.glass-layout[data-theme='dark']) .theme-pill-link {
   border-color: rgba(255,255,255,.12);
   color: var(--foreground);
+}
+.glass-auth-page {
+  min-height: calc(100svh - 64px);
+  padding: 32px 16px 96px;
+}
+@media (min-width: 640px) {
+  .glass-auth-page {
+    min-height: calc(100svh - 72px);
+    padding-right: 24px;
+    padding-left: 24px;
+  }
 }
 .glass-layout[data-theme='dark'] .glass-auth-page { background: var(--page-bg); color: var(--text); }
 </style>
