@@ -107,7 +107,7 @@ const {
   backdrop-filter: blur(12px);
 }
 .glass-guest-submit {
-  border: 1px solid hsl(var(--foreground) / 0.12);
+  border: 1px solid hsl(var(--border) / 0.9);
   background: hsl(var(--foreground));
   color: hsl(var(--background));
   box-shadow: 0 5px 16px hsl(220 30% 20% / 0.12), inset 0 1px 0 hsl(0 0% 100% / 0.18);
@@ -120,6 +120,13 @@ const {
 .glass-guest-submit:disabled {
   cursor: not-allowed;
   opacity: 0.58;
+}
+:global(.glass-layout[data-theme='dark']) .glass-guest-submit {
+  border-color: #687386;
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, .12), 0 5px 16px rgba(0, 0, 0, .28);
+}
+:global(.glass-layout[data-theme='dark']) .glass-guest-submit:hover:not(:disabled) {
+  border-color: #a1aebe;
 }
 :global(.dark) .glass-guest-panel {
   background: hsl(var(--card) / 0.58);
