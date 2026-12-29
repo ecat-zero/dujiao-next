@@ -122,7 +122,7 @@
             <img v-if="brandLogo" class="brand-logo" :src="brandLogo" :alt="brandSiteName" />
             <span class="brand-name">{{ brandSiteName }}</span>
           </a>
-          <p>{{ t('footer.description') }}</p>
+          <p>{{ brandDescription || t('footer.description') }}</p>
         </section>
 
         <section class="footer-nav">
@@ -185,12 +185,14 @@ import { useAppStore } from '@/stores/app'
 import { useUserAuthStore } from '@/stores/userAuth'
 import { getImageUrl } from '@/utils/image'
 import { useNavConfig } from '@/composables/useNavConfig'
+import { useFooterConfig } from '@/composables/useFooterConfig'
 import { useTheme } from '@/utils/theme'
 
 const { t } = useI18n()
 const appStore = useAppStore()
 const userAuthStore = useUserAuthStore()
 const { blogEnabled, noticeEnabled, aboutEnabled, customNavItems, secondaryNavItems } = useNavConfig()
+const { brandDescription } = useFooterConfig()
 const brandSiteName = computed(() => {
   const name = String(appStore.config?.brand?.site_name || '').trim()
   return name || 'Dujiao-Next'
