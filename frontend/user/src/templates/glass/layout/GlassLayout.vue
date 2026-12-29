@@ -46,11 +46,40 @@
             </button>
           </div>
 
-          <!-- 游客查单入口 -->
-          <a class="drawer-link" href="/guest/orders" @click="drawerOpen = false">
-            <ClipboardList class="drawer-link-icon" />
-            {{ t('navbar.guestOrders') }}
-          </a>
+          <!-- 后台配置的导航入口，与经典模板移动端菜单保持一致 -->
+          <div class="drawer-nav-links">
+            <template v-for="item in secondaryNavItems" :key="item.key">
+              <router-link
+                v-if="item.type === 'route'"
+                :to="item.path"
+                class="drawer-link"
+                @click="drawerOpen = false"
+              >
+                <component :is="item.icon" class="drawer-link-icon" />
+                {{ item.label }}
+              </router-link>
+              <a
+                v-else
+                :href="item.path"
+                :target="item.target"
+                rel="noopener noreferrer"
+                class="drawer-link"
+                @click="drawerOpen = false"
+              >
+                <component :is="item.icon" class="drawer-link-icon" />
+                {{ item.label }}
+              </a>
+            </template>
+            <a
+              v-if="!userAuthStore.isAuthenticated"
+              class="drawer-link"
+              href="/guest/orders"
+              @click="drawerOpen = false"
+            >
+              <ClipboardList class="drawer-link-icon" />
+              {{ t('navbar.guestOrders') }}
+            </a>
+          </div>
           <button
             v-if="userAuthStore.isAuthenticated"
             class="drawer-link drawer-logout"
@@ -160,7 +189,7 @@ import { useNavConfig } from '@/composables/useNavConfig'
 const { t } = useI18n()
 const appStore = useAppStore()
 const userAuthStore = useUserAuthStore()
-const { blogEnabled, noticeEnabled, aboutEnabled, customNavItems } = useNavConfig()
+const { blogEnabled, noticeEnabled, aboutEnabled, customNavItems, secondaryNavItems } = useNavConfig()
 const brandSiteName = computed(() => {
   const name = String(appStore.config?.brand?.site_name || '').trim()
   return name || 'Dujiao-Next'
