@@ -134,13 +134,34 @@
               <p v-if="requiresSKUSelection" class="mt-2 text-xs text-amber-500">{{ t('productDetail.skuRequired') }}</p>
             </div>
 
-            <!-- 数量：与经典模板保持相同的布局和控件尺寸 -->
-            <div class="my-5">
-              <div class="mb-2.5 text-[13px] font-bold uppercase tracking-[0.04em] text-muted-foreground">{{ t('productDetail.quantity') }}</div>
-              <div class="inline-flex items-center overflow-hidden rounded-full border-2 border-hairline-strong">
-                <button type="button" class="grid h-11 w-[42px] place-items-center bg-card text-foreground disabled:opacity-35" :aria-label="t('productDetail.quantity')" :disabled="quantity <= quantityEffectiveMin" @click="quantity = Math.max(quantityEffectiveMin, quantity - 1)"><Minus class="h-[17px] w-[17px]" /></button>
-                <input inputmode="numeric" class="h-11 w-[50px] border-x bg-card text-center font-bold tabular-nums outline-none" :value="quantity" :aria-label="t('productDetail.quantity')" @change="handleQuantityInput($event)" @keydown.enter.prevent="($event.target as HTMLInputElement)?.blur()" />
-                <button type="button" class="grid h-11 w-[42px] place-items-center bg-card text-foreground disabled:opacity-35" :aria-label="t('productDetail.quantity')" :disabled="quantityEffectiveLimit !== null && quantity >= quantityEffectiveLimit" @click="quantity = quantity + 1"><Plus class="h-[17px] w-[17px]" /></button>
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <h2 class="text-[13px] font-semibold text-muted-foreground">{{ t('productDetail.quantity') }}</h2>
+              <div class="flex items-center rounded-full bg-secondary p-1">
+                <button
+                  type="button"
+                  class="flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-card disabled:opacity-30"
+                  :disabled="quantity <= quantityEffectiveMin"
+                  @click="quantity = Math.max(quantityEffectiveMin, quantity - 1)"
+                >
+                  <Minus class="h-4 w-4" :stroke-width="2.5" />
+                </button>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  class="h-9 w-12 bg-transparent text-center text-sm font-semibold tabular-nums text-foreground outline-none"
+                  :aria-label="t('productDetail.quantity')"
+                  :value="quantity"
+                  @change="handleQuantityInput($event)"
+                  @keydown.enter.prevent="($event.target as HTMLInputElement)?.blur()"
+                />
+                <button
+                  type="button"
+                  class="flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-card disabled:opacity-30"
+                  :disabled="quantityEffectiveLimit !== null && quantity >= quantityEffectiveLimit"
+                  @click="quantity = quantity + 1"
+                >
+                  <Plus class="h-4 w-4" :stroke-width="2.5" />
+                </button>
               </div>
             </div>
 
