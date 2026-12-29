@@ -856,3 +856,13 @@
   background: var(--ui-bg-soft);
   color: var(--ui-text-primary);
 }
+
+
+/* Keep the signed-in drawer logout action visibly destructive. */
+.glass-layout .drawer-logout,
+.glass-layout .drawer-logout .drawer-link-icon {
+  color: hsl(var(--destructive)) !important;
+}
+.glass-layout .drawer-logout:hover {
+  background: hsl(var(--destructive) / 0.1);
+}
