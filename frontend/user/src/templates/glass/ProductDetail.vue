@@ -1,5 +1,5 @@
 <template>
-  <div class="product-detail-page min-h-screen bg-background pb-16 pt-24 text-foreground">
+  <div class="product-detail-page min-h-screen bg-background pb-16 pt-6 text-foreground md:pt-8">
     <div class="container mx-auto px-4">
       <!-- Loading Skeleton -->
       <div v-if="loading" class="space-y-6" aria-hidden="true">
