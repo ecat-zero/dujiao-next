@@ -101,9 +101,9 @@ usePageSeo({
 }
 
 .glass-layout[data-theme='dark'] .glass-products-page .glass-home__catalog .catalog-search {
-  color: hsl(var(--foreground));
-  background: hsl(var(--muted) / .55);
-  border: 1px solid hsl(var(--border));
+  color: #fff;
+  background: #090a0d;
+  border: 1px solid #383d47;
 }
 .glass-layout[data-theme='dark'] .glass-products-page .glass-home__catalog .catalog-search::placeholder {
   color: hsl(var(--muted-foreground));
