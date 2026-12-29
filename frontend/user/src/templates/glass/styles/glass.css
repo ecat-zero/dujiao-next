@@ -621,3 +621,14 @@
     animation: none;
   }
 }
+
+
+/* Keep route content and the footer transition on one continuous dark page surface. */
+.glass-layout[data-theme='dark'] .main-content {
+  background-color: var(--page-bg);
+}
+.glass-layout[data-theme='dark'] .main-content > .glass-products-page,
+.glass-layout[data-theme='dark'] .main-content > .glass-cart,
+.glass-layout[data-theme='dark'] .main-content > div.relative.min-h-screen {
+  background-color: var(--page-bg) !important;
+}
