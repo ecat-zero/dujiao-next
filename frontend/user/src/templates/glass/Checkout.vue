@@ -311,14 +311,36 @@ void guestTurnstileRef
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   box-shadow: 0 12px 36px rgba(15,23,42,.055), inset 0 1px 0 rgba(255,255,255,.72);
 }
-.dark .glass-checkout-panel {
+.glass-layout[data-theme='dark'] .glass-checkout-panel {
   border-color: rgba(255,255,255,.1);
   background: rgba(28,29,34,.8);
+  box-shadow: 0 12px 36px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.glass-layout[data-theme='dark'] .glass-checkout .theme-float {
+  border-color: rgba(255,255,255,.1) !important;
+  background-color: #1c1f26 !important;
+  color: #f3f4f6;
   box-shadow: 0 12px 36px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.045);
 }
 .glass-checkout-item {
   border: 1px solid rgba(127,127,127,.1);
   background: rgba(127,127,127,.055);
+}
+.glass-layout[data-theme='dark'] .glass-checkout-item {
+  border-color: #343943;
+  background-color: #252b35;
+  color: #f3f4f6;
+}
+.glass-layout[data-theme='dark'] .glass-checkout .bg-secondary {
+  background-color: #252b35 !important;
+}
+.glass-layout[data-theme='dark'] .glass-checkout .bg-card {
+  background-color: #1c1f26 !important;
+}
+.glass-layout[data-theme='dark'] .glass-checkout-submit {
+  border-color: #e5e7eb !important;
+  background-color: #f3f4f6 !important;
+  color: #111318 !important;
 }
 .glass-checkout-submit {
   border: 1px solid rgba(255,255,255,.16);
@@ -336,7 +358,7 @@ void guestTurnstileRef
   background: rgba(255,255,255,.56);
   backdrop-filter: blur(10px);
 }
-.dark .glass-checkout :deep(input:not([type="checkbox"])) {
+.glass-layout[data-theme='dark'] .glass-checkout :deep(input:not([type="checkbox"])) {
   border-color: rgba(255,255,255,.13);
   background: rgba(255,255,255,.045);
 }
