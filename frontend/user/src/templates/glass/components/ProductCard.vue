@@ -2,7 +2,7 @@
   <!-- row：列表模式的表格行。列宽与 ProductCatalog 里的表头保持一致（见 rowColsClass） -->
   <article
     v-if="row"
-    class="prow group relative cursor-pointer items-center gap-x-4 rounded-2xl border border-border/60 bg-card p-3 shadow-sm transition-shadow hover:shadow-md md:pr-4 focus-visible:outline-2 focus-visible:outline-primary max-md:flex max-md:gap-3 md:px-4"
+    class="prow group relative cursor-pointer items-center gap-x-4 rounded-2xl border border-border/60 bg-card dark:border-[#343943] dark:bg-[#1c1f26] p-3 shadow-sm transition-shadow hover:shadow-md md:pr-4 focus-visible:outline-2 focus-visible:outline-primary max-md:flex max-md:gap-3 md:px-4"
     :class="[rowColsClass, soldOut && 'opacity-55']"
     :style="{ '--h': hue }"
     role="link"
@@ -79,7 +79,7 @@
   <!-- 无边框卡片：浅色托盘上浮着一块封面。lead 为分类首位的大卡 -->
   <article
     v-else
-    class="pcard group relative flex h-full min-w-0 cursor-pointer flex-col rounded-2xl border border-border/70 bg-card p-2.5 text-card-foreground shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    class="pcard group relative flex h-full min-w-0 cursor-pointer flex-col rounded-2xl border border-border/70 bg-card dark:border-[#343943] dark:bg-[#1c1f26] p-2.5 text-card-foreground shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     :class="[soldOut && 'opacity-60']"
     :style="{ '--h': hue }"
     role="link"
