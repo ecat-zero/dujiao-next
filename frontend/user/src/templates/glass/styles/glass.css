@@ -575,3 +575,22 @@
   background: #1d4ed8 !important;
 }
 
+/* Glass dark theme: keep shared semantic text utilities readable across every route.
+   Muted labels remain secondary; semantic status/accent colors are left untouched. */
+.glass-layout[data-theme='dark'] .text-foreground,
+.glass-layout[data-theme='dark'] .text-card-foreground {
+  color: #f3f4f6 !important;
+}
+.glass-layout[data-theme='dark'] .text-muted-foreground {
+  color: #a0a5b0 !important;
+}
+.glass-layout[data-theme='dark'] input,
+.glass-layout[data-theme='dark'] textarea,
+.glass-layout[data-theme='dark'] select {
+  color: #f3f4f6;
+  caret-color: #f3f4f6;
+}
+.glass-layout[data-theme='dark'] input::placeholder,
+.glass-layout[data-theme='dark'] textarea::placeholder {
+  color: #858b98;
+}
