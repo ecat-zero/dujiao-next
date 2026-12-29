@@ -275,15 +275,17 @@ const handleImageError = () => {
   color: #f3f4f6;
 }
 
-/* 深色模式下，卡片模式购买按钮使用黑底白字。 */
-:global(.glass-layout[data-theme='dark']) .pcard-cart {
-  border: 1px solid #343943;
-  background-color: #090a0d;
-  color: #fff;
+/* 深色模式下，卡片和列表模式的购买按钮统一使用黑底白字。 */
+:global(.glass-layout[data-theme='dark']) .pcard-cart,
+:global(.glass-layout[data-theme='dark']) .prow-buy {
+  border: 1px solid #343943 !important;
+  background-color: #090a0d !important;
+  color: #fff !important;
 }
-:global(.glass-layout[data-theme='dark']) .pcard-cart:hover:not(:disabled) {
-  background-color: #000;
-  color: #fff;
+:global(.glass-layout[data-theme='dark']) .pcard-cart:hover:not(:disabled),
+:global(.glass-layout[data-theme='dark']) .prow-buy:hover:not(:disabled) {
+  background-color: #000 !important;
+  color: #fff !important;
 }
 
 .pcard-tile {
