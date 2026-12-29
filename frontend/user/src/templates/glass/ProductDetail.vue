@@ -501,7 +501,7 @@ const price = computed(() => {
   color: #fde68a !important;
 }
 
-</style>
+
 
 /* 商品详情富文本：深色模式覆盖 blockquote、代码块、表格等内容块，
    避免编辑器输出的浅色背景和深色文字在暗色主题下形成白块/文字消失。 */
@@ -597,3 +597,4 @@ const price = computed(() => {
   font-weight: 700;
 }
 
+</style>
