@@ -262,6 +262,20 @@ const handleImageError = () => {
   color: #fff !important;
 }
 
+/* The generic card hover animation also sets button colors; keep the dark
+   purchase action black with white icon and label in every hover state. */
+:global(.glass-layout[data-theme='dark']) .pcard:hover .pcard-cart:not(:disabled),
+:global(.glass-layout[data-theme='dark']) .pcard .pcard-cart:hover:not(:disabled),
+:global(.glass-layout[data-theme='dark']) .pcard .pcard-cart:focus-visible {
+  border-color: #4b5563 !important;
+  background: #090a0d !important;
+  color: #fff !important;
+}
+:global(.glass-layout[data-theme='dark']) .pcard .pcard-cart :deep(svg),
+:global(.glass-layout[data-theme='dark']) .pcard .pcard-cart :deep(span) {
+  color: #fff !important;
+}
+
 .pcard-tile {
   box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.4);
   transition: transform 350ms var(--ui-ease-out);
