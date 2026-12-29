@@ -715,3 +715,16 @@
   text-decoration: none;
 }
 
+/* Guest order lookup should share the same continuous dark page surface
+   through its bottom spacing and the footer, just like the four main tabs. */
+.glass-layout[data-theme='dark'] .main-content > .glass-guest-orders {
+  background-color: var(--page-bg) !important;
+}
+.glass-layout[data-theme='dark'] .main-content > .glass-guest-orders > div {
+  background-color: var(--page-bg) !important;
+}
+.glass-layout[data-theme='dark'] .main-content > .glass-guest-orders + .site-footer,
+.glass-layout[data-theme='dark'] .site-footer {
+  background-color: var(--page-bg) !important;
+}
+
