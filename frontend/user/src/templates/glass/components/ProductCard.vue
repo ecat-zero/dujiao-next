@@ -1,79 +1,47 @@
 <template>
-  <!-- row：列表模式的表格行。列宽与 ProductCatalog 里的表头保持一致（见 rowColsClass） -->
+  <!-- 列表模式：浅色圆角商品行，缩略图、名称标签、价格与圆形购买入口 -->
   <article
     v-if="row"
-    class="prow group relative cursor-pointer items-center gap-x-4 rounded-2xl border border-border/60 bg-card dark:border-[#343943] dark:bg-[#1c1f26] p-3 shadow-sm transition-shadow hover:shadow-md md:pr-4 focus-visible:outline-2 focus-visible:outline-primary max-md:flex max-md:gap-3 md:px-4"
-    :class="[rowColsClass, soldOut && 'opacity-55']"
+    class="prow group relative flex min-w-0 cursor-pointer items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 shadow-sm transition-all hover:border-sky-200 hover:shadow-md md:gap-4 md:px-4"
+    :class="[soldOut && 'opacity-55']"
     :style="{ '--h': hue }"
     role="link"
     tabindex="0"
     @click="$emit('click', product.slug)"
     @keydown.enter="$emit('click', product.slug)"
   >
-    <div class="flex min-w-0 items-center gap-3 max-md:flex-1">
-      <div
-        class="relative grid h-[68px] w-[68px] shrink-0 place-items-center overflow-hidden rounded-xl md:h-[76px] md:w-[76px]"
-        :class="[hasImage ? 'bg-muted' : 'bg-[hsl(var(--h)_62%_94%)] dark:bg-[hsl(var(--h)_32%_17%)]', soldOut && 'grayscale']"
-      >
-        <template v-if="hasImage">
-          <img :src="displayImageSrc" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full scale-150 object-cover opacity-60 blur-lg saturate-150" />
-          <img :src="displayImageSrc" :alt="title" loading="lazy" decoding="async" class="pcard-tile relative h-full w-full rounded-xl object-cover" @error="handleImageError" />
-        </template>
-        <span v-else aria-hidden="true" class="text-xl font-extrabold text-[hsl(var(--h)_55%_38%)] dark:text-[hsl(var(--h)_55%_76%)]">{{ monogram }}</span>
-      </div>
-      <div class="min-w-0">
-        <h3 class="flex items-center gap-2 text-sm font-semibold leading-snug md:text-[15px]">
-          <span class="line-clamp-2 md:line-clamp-1">{{ title }}</span>
-          <span v-if="flag" class="pcard-flag shrink-0 max-md:hidden" :class="flag.class">{{ flag.label }}</span>
-        </h3>
-        <!-- 小屏没有独立的列，交付方式和库存并到标题下面 -->
-        <p v-if="description" class="mt-0.5 truncate text-[13px] text-muted-foreground max-md:hidden">{{ description }}</p>
-        <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span class="rounded-md bg-slate-100 px-2 py-1 font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">AI</span>
-          <span class="rounded-full bg-sky-50 px-2 py-1 font-medium text-sky-700 dark:bg-sky-950/50 dark:text-sky-300">游客可购</span>
-          <span class="rounded-full px-2 py-1 font-medium" :class="product.fulfillment_type === 'auto' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'">{{ product.fulfillment_type === 'auto' ? '自动交付' : '人工交付' }}</span>
-          <span class="rounded-full px-2 py-1 font-medium" :class="stock.text">{{ getGlassStockStatusLabel(product) }}</span>
-        </div>
+    <div class="relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-slate-100 md:h-[60px] md:w-[60px]" :class="soldOut && 'grayscale'">
+      <template v-if="hasImage">
+        <img :src="displayImageSrc" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full scale-150 object-cover opacity-50 blur-lg" />
+        <img :src="displayImageSrc" :alt="title" loading="lazy" decoding="async" class="relative h-full w-full rounded-xl object-cover" @error="handleImageError" />
+      </template>
+      <span v-else aria-hidden="true" class="text-xl font-extrabold text-slate-500">{{ monogram }}</span>
+    </div>
+
+    <div class="min-w-0 flex-1">
+      <h3 class="truncate text-sm font-semibold leading-snug text-slate-800 md:text-[15px]">{{ title }}</h3>
+      <div class="mt-1.5 flex min-w-0 flex-wrap items-center gap-1.5">
+        <span class="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-medium leading-4 text-sky-700">自动交付</span>
+        <span class="inline-flex items-center rounded-full border border-sky-200 bg-white px-2 py-0.5 text-[10px] font-medium leading-4 text-sky-700">{{ soldOut ? t('products.stockStatus.outOfStock') : '有库存' }}</span>
       </div>
     </div>
 
-    <span class="max-md:hidden">
-      <span
-        class="inline-flex h-6 items-center gap-1 rounded-full bg-card px-2.5 text-xs font-medium text-foreground"
+    <div class="flex shrink-0 items-center gap-2 md:gap-3">
+      <div class="flex flex-col items-end tabular-nums">
+        <span v-if="price.discounted" class="theme-price-original text-[10px] leading-tight">{{ formatPrice(product.price_amount, siteCurrency) }}</span>
+        <span class="whitespace-nowrap text-sm font-bold leading-tight text-slate-800 md:text-base" :class="price.class">{{ formatPrice(price.amount, siteCurrency) }}</span>
+      </div>
+      <button
+        type="button"
+        class="prow-buy inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-sky-200 bg-white text-sky-700 transition-colors hover:border-sky-400 hover:bg-sky-50 disabled:pointer-events-none disabled:opacity-40 md:h-10 md:w-10"
+        :aria-label="t('products.quickBuyAria')"
+        :disabled="soldOut"
+        @click.stop="$emit('quickBuy', product)"
+        @keydown.enter.stop
       >
-        <Zap v-if="product.fulfillment_type === 'auto'" class="h-3 w-3 shrink-0 fill-current text-info" aria-hidden="true" />
-        <Clock v-else class="h-3 w-3 shrink-0 text-amber-600 dark:text-amber-300" aria-hidden="true" />
-        {{ getFulfillmentTypeLabel(product.fulfillment_type) }}
-      </span>
-    </span>
-
-    <span class="flex min-w-0 items-center gap-1.5 text-[13px] max-md:hidden" :class="stock.text">
-      <span class="h-1.5 w-1.5 shrink-0 rounded-full" :class="stock.dot" aria-hidden="true"></span>
-      <span class="truncate">{{ getGlassStockStatusLabel(product) }}</span>
-    </span>
-
-    <div class="flex shrink-0 flex-col items-end tabular-nums">
-      <span v-if="price.discounted" class="theme-price-original text-[11px] leading-tight"
-        :aria-label="t('products.originalPriceAria', { price: formatPrice(product.price_amount, siteCurrency) })">
-        {{ formatPrice(product.price_amount, siteCurrency) }}
-      </span>
-      <span class="flex items-baseline gap-1 whitespace-nowrap" :class="price.class" :aria-label="price.aria">
-        <b class="text-[19px] font-bold leading-tight tracking-tight">{{ formatPrice(price.amount, '') }}</b>
-        <span v-if="siteCurrency" class="text-[11px] font-semibold text-muted-foreground">{{ siteCurrency }}</span>
-      </span>
+        <ShoppingCart class="h-4 w-4" />
+      </button>
     </div>
-
-    <button
-      type="button"
-      class="prow-buy inline-flex h-10 w-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-secondary text-foreground transition-colors hover:bg-foreground hover:text-background disabled:pointer-events-none disabled:opacity-50"
-      :aria-label="t('products.quickBuyAria')"
-      :disabled="soldOut"
-      @click.stop="$emit('quickBuy', product)"
-      @keydown.enter.stop
-    >
-      <ShoppingCart v-if="!soldOut" class="h-4 w-4 md:h-3.5 md:w-3.5" />
-      
-    </button>
   </article>
 
   <!-- 无边框卡片：浅色托盘上浮着一块封面。lead 为分类首位的大卡 -->
