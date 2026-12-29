@@ -190,9 +190,23 @@ const {
 .glass-cart-quantity button:hover:not(:disabled) {
   background: rgba(255,255,255,.68);
 }
-.glass-layout[data-theme='dark'] .glass-cart-quantity { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.12); }
+.glass-layout[data-theme='dark'] .glass-cart-quantity {
+  background: #2c2c2e;
+  border-color: #3a3a3c;
+}
+.glass-layout[data-theme='dark'] .glass-cart-quantity button {
+  background: #3a3a3c;
+  color: #f5f5f7;
+}
 .glass-layout[data-theme='dark'] .glass-cart-quantity button:hover:not(:disabled) {
-  background: rgba(255,255,255,.1);
+  background: #48484a;
+}
+.glass-layout[data-theme='dark'] .glass-cart-quantity button:disabled {
+  color: #8e8e93;
+  opacity: .55;
+}
+.glass-layout[data-theme='dark'] .glass-cart-quantity .cart-qty-input {
+  color: #f5f5f7;
 }
 .glass-cart-checkout {
   border: 1px solid rgba(255,255,255,.15);
