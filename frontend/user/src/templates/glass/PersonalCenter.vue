@@ -378,4 +378,16 @@ const {
 :global(.dark) :deep(.theme-pill-link:hover) { background:rgba(255,255,255,.11); }
 :global(.dark) :deep(.pc-panels .bg-secondary\/60),
 :global(.dark) :deep(.pc-panels .bg-secondary) { background:rgba(255,255,255,.055) !important; }
+:global(.dark) :deep(.pc-panels .rounded-2xl.border.bg-card),
+:global(.dark) :deep(.pc-panels .rounded-xl.border.bg-card.shadow) {
+  border-color:rgba(255,255,255,.1) !important;
+  background:rgba(28,29,34,.78) !important;
+  color:var(--foreground);
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+:global(.dark) :deep(.theme-pill-link) {
+  border-color:rgba(255,255,255,.12);
+  color:var(--foreground);
+}
+
 </style>
