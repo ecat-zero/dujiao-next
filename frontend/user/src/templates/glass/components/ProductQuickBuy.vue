@@ -988,3 +988,68 @@ const getProductImages = () => {
   }
 }
 </style>
+
+
+/* Classic-template dark treatment for the teleported quick-buy dialog and every nested surface. */
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-overlay {
+  background: rgba(0, 0, 0, .76) !important;
+  backdrop-filter: blur(8px);
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel,
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel.bg-card,
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel.bg-card\/95 {
+  color: #f5f5f7 !important;
+  background: #1c1c1e !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  box-shadow: 0 24px 60px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel :is(h1,h2,h3,h4,p,span,label,small,div) {
+  color: inherit;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .text-foreground,
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .text-card-foreground {
+  color: #f5f5f7 !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .text-muted-foreground {
+  color: #8e8e93 !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel :is(.bg-white,.bg-white\/95,.bg-white\/90,.bg-white\/80,.bg-gray-50,.bg-gray-100) {
+  color: #f5f5f7 !important;
+  background: #2c2c2e !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel :is(.border,.border-t,.border-b,.border-x,.border-y) {
+  border-color: rgba(255,255,255,.14) !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel input {
+  color: #f5f5f7 !important;
+  background: #242426 !important;
+  border-color: rgba(255,255,255,.2) !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel input::placeholder {
+  color: #8e8e93 !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel button.bg-secondary,
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-action--secondary {
+  color: #f5f5f7 !important;
+  background: #2c2c2e !important;
+  border-color: rgba(255,255,255,.16) !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel button.bg-primary,
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel button[class*='bg-primary']:not(:disabled) {
+  color: #fff !important;
+  background: #0a84ff !important;
+  border-color: #0a84ff !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel button:disabled {
+  color: #8e8e93 !important;
+  background: #2c2c2e !important;
+  border-color: rgba(255,255,255,.1) !important;
+  opacity: .55;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-handle {
+  background: #636366 !important;
+}
+:global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-divider {
+  background: rgba(255,255,255,.14) !important;
+}
+
