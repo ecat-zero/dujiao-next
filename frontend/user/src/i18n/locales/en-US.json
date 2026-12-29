@@ -214,7 +214,8 @@
     "promotionBadge": "Promo",
     "searchBoxPlaceholder": "Search products by name or keyword...",
     "viewDetails": "View Details",
-    "quickBuy": "Buy"
+    "quickBuy": "Buy",
+    "swipeHint": "Swipe right to view all categories >>"
   },
   "productDetail": {
     "description": "Description",
