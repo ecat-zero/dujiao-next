@@ -214,7 +214,8 @@
     "promotionBadge": "有活動",
     "searchBoxPlaceholder": "搜尋商品名稱或關鍵詞...",
     "viewDetails": "查看詳情",
-    "quickBuy": "購買"
+    "quickBuy": "購買",
+    "swipeHint": "向右滑動查看所有分類 >>"
   },
   "productDetail": {
     "description": "商品描述",
