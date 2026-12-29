@@ -337,4 +337,40 @@ void telegramWidgetRef
   }
 }
 .glass-layout[data-theme='dark'] .glass-auth-page { background: var(--page-bg); color: var(--text); }
+
+/* Keep the login card and controls dark when the Glass theme is active. */
+:global(.glass-layout[data-theme='dark']) .glass-auth-page .theme-float {
+  background: #1c1f26 !important;
+  border: 1px solid #343943 !important;
+  color: #f3f4f6 !important;
+  box-shadow: 0 14px 38px rgba(0,0,0,.32) !important;
+}
+:global(.glass-layout[data-theme='dark']) .glass-auth-page .theme-float h1,
+:global(.glass-layout[data-theme='dark']) .glass-auth-page .theme-float .text-foreground {
+  color: #f3f4f6 !important;
+}
+:global(.glass-layout[data-theme='dark']) .glass-auth-page .theme-float .text-muted-foreground,
+:global(.glass-layout[data-theme='dark']) .glass-auth-page .theme-float label {
+  color: #aeb5c2 !important;
+}
+:global(.glass-layout[data-theme='dark']) .glass-auth-page .theme-float input {
+  color: #f3f4f6 !important;
+  background: #11151c !important;
+  border-color: #414957 !important;
+}
+:global(.glass-layout[data-theme='dark']) .glass-auth-page .theme-float input::placeholder {
+  color: #858e9d !important;
+}
+:global(.glass-layout[data-theme='dark']) .glass-auth-page .glass-auth-button {
+  color: #f3f4f6 !important;
+  background: #292e37 !important;
+  border-color: #414957 !important;
+  box-shadow: none !important;
+}
+:global(.glass-layout[data-theme='dark']) .glass-auth-page .glass-auth-button:hover {
+  background: #343b47 !important;
+}
+:global(.glass-layout[data-theme='dark']) .glass-auth-page .bg-secondary\\/60 {
+  background: #252a33 !important;
+}
 </style>
