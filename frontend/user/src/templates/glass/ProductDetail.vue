@@ -502,3 +502,32 @@ const price = computed(() => {
 }
 
 </style>
+
+/* 商品详情富文本：深色模式覆盖 blockquote、代码块、表格等内容块，
+   避免编辑器输出的浅色背景和深色文字在暗色主题下形成白块/文字消失。 */
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose blockquote),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose pre),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose table),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose th),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose td) {
+  background-color: #252a33 !important;
+  border-color: #414957 !important;
+  color: #e5e7eb !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose blockquote p),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose blockquote strong),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose blockquote em),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose blockquote span),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose pre code),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose li),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose p) {
+  color: #e5e7eb !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose [style*='background-color']),
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose [style*='background:']) {
+  background-color: #252a33 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .glass-product-panel .prose a) {
+  color: #60a5fa !important;
+}
+
