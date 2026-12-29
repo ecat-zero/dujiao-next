@@ -237,3 +237,17 @@ const {
 void imageCaptchaRef
 void turnstileRef
 </script>
+
+<style scoped>
+:global(.dark) .theme-float {
+  border-color: rgba(255,255,255,.1);
+  background: rgba(28,29,34,.88);
+  color: var(--foreground);
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+:global(.dark) .theme-pill-link {
+  border-color: rgba(255,255,255,.12);
+  color: var(--foreground);
+}
+</style>
