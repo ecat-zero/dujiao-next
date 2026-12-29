@@ -686,3 +686,11 @@
   color: #f3f4f6;
 }
 
+/* Keep the footer transition consistent across Home, Products, Cart and Personal.
+   The main canvas and footer share the same page surface in dark mode. */
+.glass-layout[data-theme='dark'] .site-footer {
+  margin-top: 0;
+  border-top-color: var(--line);
+  background-color: var(--page-bg);
+}
+
