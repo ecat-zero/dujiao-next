@@ -431,4 +431,60 @@ const price = computed(() => {
     animation: none;
   }
 }
+
+/* 深色模式：规格选中态、购买按钮与提示框保持明确的明暗对比。 */
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed='true']) {
+  border-color: #e5e7eb !important;
+  background-color: #303743 !important;
+  color: #fff !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed='false']) {
+  border-color: #414957 !important;
+  background-color: #202630 !important;
+  color: #e5e7eb !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed='false']:hover:not(:disabled)) {
+  border-color: #7b8798 !important;
+  background-color: #2b3340 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed] span.rounded-full) {
+  border-color: #4b5563 !important;
+  color: #cbd5e1 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button.bg-foreground) {
+  border: 1px solid #e5e7eb !important;
+  background-color: #f3f4f6 !important;
+  color: #111318 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button.bg-foreground:hover:not(:disabled)) {
+  background-color: #d1d5db !important;
+  color: #111318 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[class*='bg-secondary']) {
+  border: 1px solid #414957 !important;
+  background-color: #252b35 !important;
+  color: #f3f4f6 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[class*='bg-secondary']:hover:not(:disabled)) {
+  background-color: #343c49 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel [role='alert']) {
+  border-color: #4b5563 !important;
+  background-color: #252b35 !important;
+  color: #e5e7eb !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel [role='alert'] *) {
+  color: inherit !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel [role='alert'].border-destructive) {
+  border-color: rgba(248, 113, 113, .5) !important;
+  background-color: rgba(127, 29, 29, .22) !important;
+  color: #fecaca !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel [role='alert'].border-warning\/40) {
+  border-color: rgba(245, 158, 11, .45) !important;
+  background-color: rgba(120, 53, 15, .2) !important;
+  color: #fde68a !important;
+}
+
 </style>
