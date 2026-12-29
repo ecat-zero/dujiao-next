@@ -41,12 +41,12 @@
                   </router-link>
                   <p v-if="itemSkuDisplay(item)" class="mt-1 truncate text-[13px] text-muted-foreground">{{ itemSkuDisplay(item) }}</p>
                   <div class="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-                    <span class="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 font-medium text-foreground">
+                    <span class="glass-cart-tag inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 font-medium text-foreground">
                       <Zap v-if="item.fulfillmentType === 'auto'" class="h-3 w-3 shrink-0 fill-current text-info" aria-hidden="true" />
                       <Clock v-else class="h-3 w-3 shrink-0 text-amber-600 dark:text-amber-300" aria-hidden="true" />
                       {{ item.fulfillmentType === 'auto' ? t('products.fulfillmentType.auto') : t('products.fulfillmentType.manual') }}
                     </span>
-                    <span class="rounded-full bg-secondary px-2 py-0.5 font-medium text-foreground">
+                    <span class="glass-cart-tag rounded-full bg-secondary px-2 py-0.5 font-medium text-foreground">
                       {{ item.purchaseType === 'guest' ? t('productPurchase.guest') : t('productPurchase.member') }}
                     </span>
                     <span v-if="itemStockHint(item)">{{ itemStockHint(item) }}</span>
@@ -221,6 +221,16 @@ const {
 @media (max-width: 640px) {
   .glass-cart { padding-top: 1rem; }
   .glass-cart-panel { padding: 1.15rem; }
+}
+
+/* Keep fulfillment and purchase-type labels readable on dark cart cards. */
+.glass-layout[data-theme='dark'] .glass-cart .glass-cart-tag {
+  border: 1px solid #4b5563 !important;
+  background-color: #303743 !important;
+  color: #f3f4f6 !important;
+}
+.glass-layout[data-theme='dark'] .glass-cart .glass-cart-tag svg {
+  color: #93c5fd !important;
 }
 
 /* Cart dark theme: improve checkout step indicator and empty-state action contrast. */
