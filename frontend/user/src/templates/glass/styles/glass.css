@@ -866,3 +866,37 @@
 .glass-layout .drawer-logout:hover {
   background: hsl(var(--destructive) / 0.1);
 }
+
+/* Dark Glass viewport: remove outer edge seams and keep the document canvas
+   on the same pure-black surface as the classic dark theme. */
+html:has(.glass-layout[data-theme='dark']),
+body:has(.glass-layout[data-theme='dark']),
+body:has(.glass-layout[data-theme='dark']) #app {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: #000 !important;
+}
+
+html:has(.glass-layout[data-theme='dark']),
+body:has(.glass-layout[data-theme='dark']) {
+  overflow-x: clip;
+}
+
+.glass-layout[data-theme='dark'] {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  border-inline: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: #000 !important;
+}
+
+.glass-layout[data-theme='dark'] .main-content,
+.glass-layout[data-theme='dark'] .site-footer {
+  background-color: #000 !important;
+}
