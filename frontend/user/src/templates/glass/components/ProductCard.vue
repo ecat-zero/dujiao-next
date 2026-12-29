@@ -267,6 +267,14 @@ const handleImageError = () => {
   transition: transform 250ms var(--ui-ease-out), box-shadow 250ms;
 }
 
+/* Glass 使用 data-theme 管理主题，不依赖全局 .dark class。 */
+:global(.glass-layout[data-theme='dark']) .pcard,
+:global(.glass-layout[data-theme='dark']) .prow {
+  border-color: #343943;
+  background-color: #1c1f26;
+  color: #f3f4f6;
+}
+
 .pcard-tile {
   box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.4);
   transition: transform 350ms var(--ui-ease-out);
