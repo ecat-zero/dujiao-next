@@ -432,24 +432,38 @@ const price = computed(() => {
   }
 }
 
-/* 深色模式：规格选中态、购买按钮与提示框保持明确的明暗对比。 */
+/* 深色模式：规格选项强化层级，选中态使用蓝色强调，库存标签保持清晰可读。 */
 :global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed='true']) {
-  border-color: #e5e7eb !important;
-  background-color: #303743 !important;
+  border-color: #60a5fa !important;
+  background: linear-gradient(145deg, #1e40af, #1d4ed8) !important;
   color: #fff !important;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, .28), 0 5px 16px rgba(37, 99, 235, .2) !important;
 }
 :global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed='false']) {
-  border-color: #414957 !important;
-  background-color: #202630 !important;
-  color: #e5e7eb !important;
+  border-color: #566174 !important;
+  background-color: #252b35 !important;
+  color: #f3f4f6 !important;
 }
 :global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed='false']:hover:not(:disabled)) {
-  border-color: #7b8798 !important;
-  background-color: #2b3340 !important;
+  border-color: #93c5fd !important;
+  background-color: #303a49 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed]:disabled) {
+  opacity: .72 !important;
+  filter: saturate(.72);
 }
 :global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed] span.rounded-full) {
-  border-color: #4b5563 !important;
-  color: #cbd5e1 !important;
+  border-color: rgba(203, 213, 225, .5) !important;
+  background-color: rgba(15, 23, 42, .32) !important;
+  color: #e2e8f0 !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed='true'] span.rounded-full) {
+  border-color: rgba(219, 234, 254, .65) !important;
+  background-color: rgba(15, 23, 42, .28) !important;
+  color: #eff6ff !important;
+}
+:global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel h2) {
+  color: #e5e7eb !important;
 }
 :global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button.bg-foreground) {
   border: 1px solid #e5e7eb !important;
