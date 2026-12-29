@@ -176,7 +176,7 @@ const {
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   box-shadow: 0 12px 36px rgba(15,23,42,.06), inset 0 1px 0 rgba(255,255,255,.76);
 }
-.dark .glass-cart-item, .dark .glass-cart-panel {
+:global(.dark) .glass-cart-item, :global(.dark) .glass-cart-panel {
   border-color: rgba(255,255,255,.1);
   background: rgba(28,29,34,.8);
   box-shadow: 0 12px 36px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.045);
@@ -188,7 +188,7 @@ const {
 .glass-cart-quantity button:hover:not(:disabled) {
   background: rgba(255,255,255,.68);
 }
-.dark .glass-cart-quantity button:hover:not(:disabled) {
+:global(.dark) .glass-cart-quantity button:hover:not(:disabled) {
   background: rgba(255,255,255,.1);
 }
 .glass-cart-checkout {
