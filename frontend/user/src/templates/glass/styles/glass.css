@@ -594,3 +594,30 @@
 .glass-layout[data-theme='dark'] textarea::placeholder {
   color: #858b98;
 }
+
+/* Glass 深色模式商品骨架屏：卡片底色与占位块统一为暗色微光效果。 */
+.glass-layout[data-theme='dark'] .theme-float:has(.theme-skeleton) {
+  border-color: #343943 !important;
+  background-color: #1c1f26 !important;
+}
+.glass-layout[data-theme='dark'] .theme-skeleton {
+  border-color: #343943 !important;
+  background-color: #292e38 !important;
+  background-image: linear-gradient(
+    100deg,
+    #292e38 8%,
+    #353c49 28%,
+    #292e38 48%
+  ) !important;
+  background-size: 220% 100% !important;
+  animation: glass-dark-skeleton-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes glass-dark-skeleton-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -120% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-layout[data-theme='dark'] .theme-skeleton {
+    animation: none;
+  }
+}
