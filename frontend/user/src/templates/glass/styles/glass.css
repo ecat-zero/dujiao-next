@@ -728,3 +728,91 @@
   background-color: var(--page-bg) !important;
 }
 
+
+/* Glass 深色模式统一设计令牌：对齐 classic 的 Apple 深色语义色板。 */
+.glass-layout[data-theme='dark'] {
+  --page-bg: #000000;
+  --surface: rgba(28, 28, 30, 0.96);
+  --text: #f5f5f7;
+  --muted: #8e8e93;
+  --line: rgba(255, 255, 255, 0.14);
+  --accent: #0a84ff;
+  color-scheme: dark;
+}
+
+/* Shared semantic surfaces, matching classic tokens across all Glass routes. */
+.glass-layout[data-theme='dark'] .main-content .bg-background,
+.glass-layout[data-theme='dark'] .main-content .bg-page {
+  background-color: var(--page-bg) !important;
+}
+.glass-layout[data-theme='dark'] .main-content .bg-card,
+.glass-layout[data-theme='dark'] .main-content .bg-white,
+.glass-layout[data-theme='dark'] .main-content [class~="bg-white/95"],
+.glass-layout[data-theme='dark'] .main-content [class~="bg-white/90"],
+.glass-layout[data-theme='dark'] .main-content [class~="bg-white/80"] {
+  background-color: #1c1c1e !important;
+  color: #f5f5f7 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .bg-secondary,
+.glass-layout[data-theme='dark'] .main-content .bg-muted,
+.glass-layout[data-theme='dark'] .main-content .bg-gray-50 {
+  background-color: #2c2c2e !important;
+}
+.glass-layout[data-theme='dark'] .main-content .bg-gray-100,
+.glass-layout[data-theme='dark'] .main-content .bg-gray-200 {
+  background-color: #242426 !important;
+}
+.glass-layout[data-theme='dark'] .main-content [class*="border-gray-"],
+.glass-layout[data-theme='dark'] .main-content .border-border {
+  border-color: rgba(255,255,255,.14) !important;
+}
+.glass-layout[data-theme='dark'] .main-content .text-gray-900,
+.glass-layout[data-theme='dark'] .main-content .text-gray-800,
+.glass-layout[data-theme='dark'] .main-content .text-gray-700 {
+  color: #f5f5f7 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .text-gray-600,
+.glass-layout[data-theme='dark'] .main-content .text-gray-500,
+.glass-layout[data-theme='dark'] .main-content .text-gray-400 {
+  color: #8e8e93 !important;
+}
+.glass-layout[data-theme='dark'] .main-content a:not([class*="text-"]),
+.glass-layout[data-theme='dark'] .main-content .text-primary {
+  color: #0a84ff;
+}
+.glass-layout[data-theme='dark'] .main-content input,
+.glass-layout[data-theme='dark'] .main-content textarea,
+.glass-layout[data-theme='dark'] .main-content select {
+  color-scheme: dark;
+  background-color: #1c1c1e;
+  border-color: rgba(255,255,255,.18);
+}
+.glass-layout[data-theme='dark'] .main-content input::placeholder,
+.glass-layout[data-theme='dark'] .main-content textarea::placeholder {
+  color: #8e8e93;
+}
+.glass-layout[data-theme='dark'] .main-content :focus-visible {
+  outline-color: #0a84ff;
+}
+
+/* Header, footer and floating navigation use the same classic dark surfaces. */
+.glass-layout[data-theme='dark'] .site-header,
+.glass-layout[data-theme='dark'] .site-footer {
+  background-color: #1c1c1e;
+  border-color: rgba(255,255,255,.14);
+}
+.glass-layout[data-theme='dark'] .footer-nav a,
+.glass-layout[data-theme='dark'] .footer-quick-links a,
+.glass-layout[data-theme='dark'] .footer-quick-links > span {
+  color: #8e8e93 !important;
+}
+.glass-layout[data-theme='dark'] .glass-bottom-nav {
+  border-color: rgba(255,255,255,.16);
+  background: rgba(28,28,30,.88);
+  box-shadow: 0 14px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.glass-layout[data-theme='dark'] .glass-bottom-nav__item.is-active {
+  background: #2c2c2e;
+  color: #f5f5f7;
+}
+
