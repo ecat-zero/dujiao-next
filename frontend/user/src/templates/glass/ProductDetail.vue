@@ -432,12 +432,12 @@ const price = computed(() => {
   }
 }
 
-/* 深色模式：规格选项强化层级，选中态使用蓝色强调，库存标签保持清晰可读。 */
+/* 深色模式：规格选中态使用白色描边、黑色底和白色文字，清晰区分当前选择。 */
 :global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed='true']) {
-  border-color: #60a5fa !important;
-  background: linear-gradient(145deg, #1e40af, #1d4ed8) !important;
+  border: 2px solid #f8fafc !important;
+  background: #090a0d !important;
   color: #fff !important;
-  box-shadow: 0 0 0 1px rgba(96, 165, 250, .28), 0 5px 16px rgba(37, 99, 235, .2) !important;
+  box-shadow: 0 0 0 1px rgba(248, 250, 252, .16), 0 5px 16px rgba(0, 0, 0, .28) !important;
 }
 :global(.glass-layout[data-theme='dark'] .product-detail-page .buy-panel button[aria-pressed='false']) {
   border-color: #566174 !important;
