@@ -632,3 +632,57 @@
 .glass-layout[data-theme='dark'] .main-content > div.relative.min-h-screen {
   background-color: var(--page-bg) !important;
 }
+
+/* Dark theme: auth and signed-in personal pages share the Glass surface tokens.
+   These routes contain legacy shared components, so scope the overrides from the
+   Glass layout instead of relying on the unrelated global .dark class. */
+.glass-layout[data-theme='dark'] .main-content .bg-background {
+  background-color: var(--page-bg) !important;
+  color: #f3f4f6 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .theme-float {
+  background: #1c1f26 !important;
+  border-color: #343943 !important;
+  color: #f3f4f6 !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.24) !important;
+}
+.glass-layout[data-theme='dark'] .main-content .theme-float [class*='bg-white'],
+.glass-layout[data-theme='dark'] .main-content .theme-float [class*='bg-card'],
+.glass-layout[data-theme='dark'] .main-content .pc-panels [class*='bg-white'],
+.glass-layout[data-theme='dark'] .main-content .pc-panels [class*='bg-card'] {
+  background-color: #1c1f26 !important;
+  border-color: #343943 !important;
+  color: #f3f4f6 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .theme-float [class*='bg-secondary'],
+.glass-layout[data-theme='dark'] .main-content .pc-panels [class*='bg-secondary'],
+.glass-layout[data-theme='dark'] .main-content .pc-panels [class*='bg-muted'] {
+  background-color: #252a33 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .theme-float input,
+.glass-layout[data-theme='dark'] .main-content .theme-float textarea,
+.glass-layout[data-theme='dark'] .main-content .theme-float select,
+.glass-layout[data-theme='dark'] .main-content .pc-panels input,
+.glass-layout[data-theme='dark'] .main-content .pc-panels textarea,
+.glass-layout[data-theme='dark'] .main-content .pc-panels select,
+.glass-layout[data-theme='dark'] .main-content .pc-panels [role='combobox'] {
+  color: #f3f4f6 !important;
+  background-color: #11151c !important;
+  border-color: #414957 !important;
+}
+.glass-layout[data-theme='dark'] .main-content .theme-float input::placeholder,
+.glass-layout[data-theme='dark'] .main-content .theme-float textarea::placeholder,
+.glass-layout[data-theme='dark'] .main-content .pc-panels input::placeholder,
+.glass-layout[data-theme='dark'] .main-content .pc-panels textarea::placeholder {
+  color: #858e9d !important;
+}
+.glass-layout[data-theme='dark'] .main-content .theme-float h1,
+.glass-layout[data-theme='dark'] .main-content .theme-float h2,
+.glass-layout[data-theme='dark'] .main-content .theme-float h3,
+.glass-layout[data-theme='dark'] .main-content .theme-float p,
+.glass-layout[data-theme='dark'] .main-content .pc-panels h1,
+.glass-layout[data-theme='dark'] .main-content .pc-panels h2,
+.glass-layout[data-theme='dark'] .main-content .pc-panels h3 {
+  color: #f3f4f6;
+}
+
