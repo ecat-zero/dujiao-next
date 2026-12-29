@@ -370,7 +370,7 @@ void telegramWidgetRef
 :global(.glass-layout[data-theme='dark']) .glass-auth-page .glass-auth-button:hover {
   background: #343b47 !important;
 }
-:global(.glass-layout[data-theme='dark']) .glass-auth-page .bg-secondary\\/60 {
+:global(.glass-layout[data-theme='dark']) .glass-auth-page .bg-secondary\/60 {
   background: #252a33 !important;
 }
 </style>
