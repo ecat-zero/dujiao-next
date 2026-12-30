@@ -32,7 +32,7 @@
 .glass-layout[data-theme='dark'] .pcard,
 .glass-layout[data-theme='dark'] .prow {
   border-color: #343943 !important;
-  background-color: #1c1f26 !important;
+  background-color: #1c1c1e !important;
   color: #f3f4f6;
 }
 
@@ -994,4 +994,23 @@ body:has(.glass-layout[data-theme='dark']) {
   .glass-layout .back-to-top {
     bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
   }
+}
+
+
+/* Apply classic dark tokens to shared Glass surfaces beyond the main content. */
+.glass-layout[data-theme='dark'] :is(.theme-float, .pc-panels, .pcard, .prow, .side-drawer, .order-link, .back-to-top, .glass-bottom-nav) {
+  color: var(--ui-text-primary);
+  border-color: var(--ui-border);
+}
+.glass-layout[data-theme='dark'] :is(.theme-float, .pc-panels, .pcard, .prow, .side-drawer) {
+  background-color: var(--ui-bg-elevated);
+}
+.glass-layout[data-theme='dark'] :is(.bg-secondary, .bg-muted, .bg-gray-50, .bg-gray-100) {
+  background-color: var(--ui-bg-soft) !important;
+}
+.glass-layout[data-theme='dark'] :is(.text-muted-foreground, .text-gray-500, .text-gray-400, .text-gray-600) {
+  color: var(--ui-text-muted) !important;
+}
+.glass-layout[data-theme='dark'] :is(input, textarea, select) {
+  color-scheme: dark;
 }
