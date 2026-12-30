@@ -177,7 +177,7 @@
 
 <script setup lang="ts">
 import '../styles/glass.css'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Moon, Sun, ClipboardList, LogOut } from 'lucide-vue-next'
 import GlassBottomNav from '../components/GlassBottomNav.vue'
@@ -214,6 +214,20 @@ const changeLanguage = (langCode: string) => {
 }
 
 const { theme, toggleTheme } = useTheme()
+
+// Match mobile browser chrome (address/status/navigation bars) to the active theme.
+watch(theme, (value) => {
+  if (typeof document === 'undefined') return
+  const isDark = value === 'dark'
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+  let themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+  if (!themeColor) {
+    themeColor = document.createElement('meta')
+    themeColor.name = 'theme-color'
+    document.head.appendChild(themeColor)
+  }
+  themeColor.content = isDark ? '#000000' : '#f7f8fa'
+}, { immediate: true })
 const drawerOpen = ref(false)
 const showBackToTop = ref(false)
 const currentYear = new Date().getFullYear()
