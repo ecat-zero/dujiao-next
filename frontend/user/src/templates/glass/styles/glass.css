@@ -900,3 +900,98 @@ body:has(.glass-layout[data-theme='dark']) {
 .glass-layout[data-theme='dark'] .site-footer {
   background-color: #000 !important;
 }
+
+/* Mobile dark mode: layered charcoal surfaces, clean viewport edges and a
+   safely floating four-destination dock. Keep desktop and light mode intact. */
+@media (max-width: 767px) {
+  .glass-layout[data-theme='dark'] {
+    --page-bg: #141619;
+    --surface: #20242a;
+    --line: rgba(226, 232, 240, .18);
+    --ui-bg-page: #141619;
+    --ui-bg-elevated: #20242a;
+    --ui-bg-soft: #2b3038;
+    --ui-bg-muted: #252a31;
+    --ui-text-primary: #f5f7fa;
+    --ui-text-secondary: #d7dce3;
+    --ui-text-muted: #aab2bf;
+    --ui-border: rgba(226, 232, 240, .18);
+    --ui-border-strong: rgba(226, 232, 240, .28);
+    background: #141619 !important;
+  }
+
+  html:has(.glass-layout[data-theme='dark']),
+  body:has(.glass-layout[data-theme='dark']),
+  body:has(.glass-layout[data-theme='dark']) #app {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: #141619 !important;
+  }
+
+  .glass-layout[data-theme='dark'],
+  .glass-layout[data-theme='dark'] .main-content,
+  .glass-layout[data-theme='dark'] .site-footer {
+    border-left: 0 !important;
+    border-right: 0 !important;
+    background-color: #141619 !important;
+  }
+
+  .glass-layout[data-theme='dark'] .main-content .bg-card,
+  .glass-layout[data-theme='dark'] .main-content .bg-white,
+  .glass-layout[data-theme='dark'] .main-content [class~="bg-white/95"],
+  .glass-layout[data-theme='dark'] .main-content [class~="bg-white/90"],
+  .glass-layout[data-theme='dark'] .main-content .theme-float,
+  .glass-layout[data-theme='dark'] .main-content .pc-panels {
+    background-color: #20242a !important;
+    border-color: rgba(226,232,240,.18) !important;
+    color: #f5f7fa !important;
+  }
+
+  .glass-layout[data-theme='dark'] .main-content .bg-secondary,
+  .glass-layout[data-theme='dark'] .main-content .bg-muted,
+  .glass-layout[data-theme='dark'] .main-content .bg-gray-50 {
+    background-color: #2b3038 !important;
+  }
+
+  .glass-layout[data-theme='dark'] .main-content .text-muted-foreground,
+  .glass-layout[data-theme='dark'] .main-content .text-gray-500,
+  .glass-layout[data-theme='dark'] .main-content .text-gray-400 {
+    color: #aab2bf !important;
+  }
+
+  .glass-layout[data-theme='dark'] .main-content [class*="border"],
+  .glass-layout[data-theme='dark'] .site-header,
+  .glass-layout[data-theme='dark'] .site-footer {
+    border-color: rgba(226,232,240,.18);
+  }
+
+  /* Fixed floating dock clears the iOS home indicator and page/footer content. */
+  .glass-layout .glass-bottom-nav {
+    position: fixed !important;
+    z-index: 60;
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    width: min(420px, calc(100% - 28px)) !important;
+    max-width: calc(100vw - 28px);
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+  }
+
+  .glass-layout .main-content {
+    padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .glass-layout .site-footer {
+    padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .glass-layout .back-to-top {
+    bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
