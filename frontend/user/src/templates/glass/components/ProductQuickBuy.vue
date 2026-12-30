@@ -33,7 +33,7 @@
     >
       <div
         v-if="visible"
-        class="fixed z-50 inset-x-0 bottom-0 md:inset-0 md:flex md:items-center md:justify-center md:p-6"
+        class="glass-quick-buy-layer fixed z-[60] inset-x-0 bottom-0 md:inset-0 md:flex md:items-center md:justify-center md:p-6"
         @click.self="close"
       >
         <div
@@ -1094,58 +1094,58 @@ const getProductImages = () => {
   border-color: rgba(255,255,255,.12) !important;
 }
 
-/* Mobile dark bottom sheet: opaque surface and an explicit layer above the scrim. */
+/* Mobile dark bottom sheet: match the classic template dark palette exactly. */
 @media (max-width: 767px) {
   :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-overlay {
-    z-index: 1000 !important;
-    background: rgba(0, 0, 0, .72) !important;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    z-index: 50 !important;
+    background: rgba(0, 0, 0, .76) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
-  :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-overlay + * {
-    z-index: 1010 !important;
+  :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-layer {
+    z-index: 60 !important;
   }
   :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel {
     position: relative;
-    z-index: 1011 !important;
-    background: #20242a !important;
-    background-color: #20242a !important;
-    color: #f5f7fa !important;
-    border: 1px solid rgba(226,232,240,.2) !important;
+    z-index: 61 !important;
+    background: #1c1c1e !important;
+    background-color: #1c1c1e !important;
+    color: #f5f5f7 !important;
+    border: 1px solid rgba(255,255,255,.14) !important;
     border-bottom: 0 !important;
-    box-shadow: 0 -18px 56px rgba(0,0,0,.58) !important;
+    box-shadow: 0 24px 60px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.06) !important;
     opacity: 1 !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
   :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel :is(h1,h2,h3,h4,.text-foreground,.text-card-foreground) {
-    color: #f5f7fa !important;
+    color: #f5f5f7 !important;
   }
   :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .text-muted-foreground {
-    color: #b8c0cc !important;
+    color: #8e8e93 !important;
   }
   :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .text-primary {
-    color: #70b7ff !important;
+    color: #0a84ff !important;
   }
   :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel input {
-    background: #171a1f !important;
-    color: #ffffff !important;
-    border-color: #505966 !important;
+    background: #242426 !important;
+    color: #f5f5f7 !important;
+    border-color: rgba(255,255,255,.2) !important;
   }
   :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-action--secondary {
-    background: #343b45 !important;
-    color: #f5f7fa !important;
-    border-color: #596575 !important;
+    background: #2c2c2e !important;
+    color: #f5f5f7 !important;
+    border-color: rgba(255,255,255,.16) !important;
   }
   :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-action--primary {
-    background: #1688ff !important;
+    background: #0a84ff !important;
     color: #ffffff !important;
-    border-color: #1688ff !important;
+    border-color: #0a84ff !important;
   }
   :global(body:has(.glass-layout[data-theme='dark'])) .glass-quick-buy-panel .glass-quick-buy-action:disabled {
-    background: #343b45 !important;
-    color: #aab2bf !important;
-    border-color: #596575 !important;
+    background: #2c2c2e !important;
+    color: #8e8e93 !important;
+    border-color: rgba(255,255,255,.12) !important;
   }
 }
 
