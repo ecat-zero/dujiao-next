@@ -1149,4 +1149,40 @@ const getProductImages = () => {
   }
 }
 
+/* Final dark-mode guard: the dialog is teleported to body, so style its actual
+   body-level overlay and panel rather than depending on layout descendants. */
+:global(body:has(.glass-layout[data-theme="dark"])) .glass-quick-buy-overlay {
+  background-color: rgba(0, 0, 0, .82) !important;
+  opacity: 1 !important;
+}
+:global(body:has(.glass-layout[data-theme="dark"])) .glass-quick-buy-panel {
+  background: #1c1c1e !important;
+  background-color: #1c1c1e !important;
+  color: #f5f5f7 !important;
+  border-color: rgba(255,255,255,.14) !important;
+  color-scheme: dark;
+}
+:global(body:has(.glass-layout[data-theme="dark"])) .glass-quick-buy-panel [class*="bg-card"],
+:global(body:has(.glass-layout[data-theme="dark"])) .glass-quick-buy-panel [class*="bg-white"],
+:global(body:has(.glass-layout[data-theme="dark"])) .glass-quick-buy-panel [class*="bg-gray-"] {
+  background-color: #2c2c2e !important;
+  color: #f5f5f7 !important;
+}
+:global(body:has(.glass-layout[data-theme="dark"])) .glass-quick-buy-panel :is(h1,h2,h3,h4,p,span,label,small,div):not([class*="text-emerald"]):not([class*="text-rose"]):not([class*="text-amber"]):not([class*="text-orange"]) {
+  color: inherit;
+}
+:global(body:has(.glass-layout[data-theme="dark"])) .glass-quick-buy-panel .text-foreground,
+:global(body:has(.glass-layout[data-theme="dark"])) .glass-quick-buy-panel .text-card-foreground {
+  color: #f5f5f7 !important;
+}
+:global(body:has(.glass-layout[data-theme="dark"])) .glass-quick-buy-panel .text-muted-foreground {
+  color: #8e8e93 !important;
+}
+:global(body:has(.glass-layout[data-theme="dark"])) .glass-quick-buy-panel .text-primary {
+  color: #0a84ff !important;
+}
+:global(body:has(.glass-layout[data-theme="dark"])) .glass-quick-buy-panel button:not(.glass-quick-buy-sku):not(.glass-quick-buy-action--secondary):not(:disabled) {
+  color: #ffffff;
+}
+
 </style>
