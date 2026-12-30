@@ -1185,4 +1185,17 @@ const getProductImages = () => {
   color: #ffffff;
 }
 
+/* Keep the teleported quick-buy modal above the fixed bottom navigation
+   (whose stacking level is 60), in both light and dark themes. */
+:global(body) .glass-quick-buy-overlay {
+  z-index: 9998 !important;
+}
+:global(body) .glass-quick-buy-layer {
+  z-index: 9999 !important;
+}
+:global(body) .glass-quick-buy-panel {
+  position: relative;
+  z-index: 10000 !important;
+}
+
 </style>
